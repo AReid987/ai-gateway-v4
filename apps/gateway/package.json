@@ -1,0 +1,11 @@
+{
+    "name": "gateway",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "pdm run start",
+        "build": "echo 'No build step for python yet'",
+        "test": "pdm run test",
+        "lint": "pdm run black ."
+    }
+}

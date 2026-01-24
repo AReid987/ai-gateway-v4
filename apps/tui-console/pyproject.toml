@@ -1,0 +1,22 @@
+[project]
+name = "tui-console"
+version = "0.1.0"
+description = "Textual Interface for AI Gateway"
+authors = [
+    {name = "Antonio Reid", email = "antonio@example.com"},
+]
+dependencies = [
+    "textual>=0.47.1",
+    "requests>=2.31.0",
+    "redis>=5.0.1"
+]
+requires-python = ">=3.11"
+readme = "README.md"
+license = {text = "MIT"}
+
+[tool.pdm]
+distribution = true
+
+[tool.pdm.scripts]
+dev = "textual run --dev src/app.py"
+start = "python src/app.py"

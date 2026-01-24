@@ -1,0 +1,9 @@
+{
+    "name": "brain",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "test": "pdm run pytest",
+        "lint": "pdm run black ."
+    }
+}

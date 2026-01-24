@@ -1,0 +1,18 @@
+[project]
+name = "brain"
+version = "0.1.0"
+description = "Episodic Memory & Context Management"
+authors = [
+    {name = "Antonio Reid", email = "antonio@example.com"},
+]
+dependencies = [
+    "chromadb>=0.4.22",
+    "openai>=1.0.0", # For embedding generation if needed
+    "pydantic>=2.0.0"
+]
+requires-python = ">=3.11"
+readme = "README.md"
+license = {text = "MIT"}
+
+[tool.pdm]
+distribution = true

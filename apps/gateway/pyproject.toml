@@ -1,0 +1,28 @@
+[project]
+name = "gateway"
+version = "0.1.0"
+description = "AI Gateway V4 - FastAPI + LiteLLM"
+authors = [
+    {name = "Antonio Reid", email = "antonio@example.com"},
+]
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn>=0.27.0",
+    "sqlmodel>=0.0.14",
+    "litellm>=1.18.0",
+    "redis>=5.0.1",
+    "python-dotenv>=1.0.1",
+    "requests>=2.31.0",
+    "chromadb>=0.4.22",
+    "exo>=0.1.2"
+]
+requires-python = ">=3.11"
+readme = "README.md"
+license = {text = "MIT"}
+
+[tool.pdm]
+distribution = true
+
+[tool.pdm.scripts]
+start = "python -m uvicorn src.main:app --reload --port 4000"
+test = "pytest"

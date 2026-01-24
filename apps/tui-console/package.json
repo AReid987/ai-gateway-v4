@@ -1,0 +1,9 @@
+{
+    "name": "tui-console",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "pdm run dev",
+        "start": "pdm run start"
+    }
+}
