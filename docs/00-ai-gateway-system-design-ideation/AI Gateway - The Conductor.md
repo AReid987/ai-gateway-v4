@@ -40,11 +40,11 @@ def main():
     parser.add_argument("--model", type=str, default="anthropic/claude-3-5-sonnet", help="Model to use (default: claude-3-5-sonnet)")
     parser.add_argument("--base-branch", type=str, default="main", help="Branch to fork from")
     parser.add_argument("--keep", action="store_true", help="Keep the environment open after completion")
-    
+
     args = parser.parse_args()
     # --- PHASE 1: INITIALIZATION ---
     console.print(Panel(f"[bold blue]Omni-Flow[/bold blue] initialized for: [green]{args.task}[/green]"))
-    
+
     try:
         # Initialize components
         # Note: Ensure you have your API keys set in your environment (ANTHROPIC_API_KEY, etc.)
@@ -58,10 +58,10 @@ def main():
     # --- PHASE 2: MEMORY RETRIEVAL (Track 2) ---
     console.print("[dim]🧠 Consultng memory...[/dim]")
     mem_context = memory.recall(args.task)
-    
+
     past_lessons = "\n".join(mem_context['past_solutions']) if mem_context['past_solutions'] else "No exact matches."
     golden_rules = "\n".join(mem_context['relevant_rules']) if mem_context['relevant_rules'] else "No specific rules found."
-    
+
     if len(mem_context['relevant_rules']) > 0:
         console.print(f"[yellow]⚠️  Golden Rules Found:[/yellow]\n{golden_rules}")
     # --- PHASE 3: INFRASTRUCTURE SETUP (Track 1 & 3) ---
@@ -75,24 +75,24 @@ def main():
         console.print(f"[bold red]Infra Error:[/bold red] {e}")
         sys.exit(1)
     # --- PHASE 4: AGENT EXECUTION LOOP (Track 4) ---
-    # In a full system, this would be a loop. For this specific 'Best Hits' demo, 
+    # In a full system, this would be a loop. For this specific 'Best Hits' demo,
     # we implement a "One-Shot Planner" that generates a shell script.
-    
+
     system_prompt = f"""
     You are an elite DevOps & Software Agent.
     You are currently in a persistent TMUX terminal.
-    
+
     CONTEXT:
     - Working Directory: {worktree_path}
     - Repository: {args.repo}
     - Goal: {args.task}
-    
+
     MEMORY & GUIDELINES:
     {golden_rules}
-    
+
     PAST LESSONS:
     {past_lessons}
-    
+
     INSTRUCTIONS:
     1. Analyze the goal.
     2. Return a valid SHELL SCRIPT (bash) to achieve the goal.
@@ -102,20 +102,20 @@ def main():
     """
     console.print("[dim]🤖 AI Planning execution...[/dim]")
     plan_command = ai.generate([{"role": "user", "content": system_prompt}], temperature=0.2)
-    
+
     # Cleaning any potential markdown wrapper just in case
     plan_command = plan_command.replace("```bash", "").replace("```", "").strip()
     console.print(Panel(f"[bold]Executing Command:[/bold]\n{plan_command}", title="Agent Action", border_style="cyan"))
-    
+
     # Send to TMUX
     tmux.send_command(action_pane, plan_command)
-    
+
     # --- PHASE 5: OBSERVATION & MEMORY ENCODING ---
     with console.status("[bold green]Watching execution...[/bold green]", spinner="dots"):
         time.sleep(5) # Give it time to run (in production, use a loop to poll for prompt return)
         output = tmux.read_output(action_pane, lines=50)
     console.print("[dim]📝 Analyzing output...[/dim]")
-    
+
     # Self-Correction / Success Check
     # We ask the AI to verify if the output looks successful
     judge_prompt = f"""
@@ -123,10 +123,10 @@ def main():
     Command Executed: {plan_command}
     Terminal Output:
     {output}
-    
+
     Did this succeed? Return JSON: {{"success": true/false, "reason": "why"}}
     """
-    
+
     judgment_json = ai.generate([{"role": "user", "content": judge_prompt}], json_mode=True)
     import json
     judgment = json.loads(judgment_json)
@@ -155,7 +155,7 @@ if __name__ == "__main__":
 1. **Install dependencies:**
 
 ```bash
-pip install rich libtmux litellm chromadb
+pdm add rich libtmux litellm chromadb
 ```
 
 1. **Environment Variables:**

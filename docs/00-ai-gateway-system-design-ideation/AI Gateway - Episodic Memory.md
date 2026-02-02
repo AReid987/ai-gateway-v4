@@ -40,44 +40,44 @@ class EpisodicMemory:
         """
         # Setup ChromaDB (persistent local storage)
         self.client = chromadb.PersistentClient(path=persistence_path)
-        
+
         # Use default Sentence Transformer for embeddings (runs locally, no API cost)
         self.ef = embedding_functions.DefaultEmbeddingFunction()
-        
+
         # Collection 1: Task History (What did I do?)
         self.history_collection = self.client.get_or_create_collection(
             name="agent_history",
             embedding_function=self.ef
         )
-        
+
         # Collection 2: Golden Rules (What did I learn?)
         # This mirrors the 'ELF' concept of high-level principles
         self.rules_collection = self.client.get_or_create_collection(
             name="golden_rules",
             embedding_function=self.ef
         )
-        
+
         print(f"🧠 Memory initialized at: {persistence_path}")
     def remember_execution(self, task: str, code: str, result: str, success: bool):
         """
         Stores a specific task execution.
         """
         timestamp = datetime.now().isoformat()
-        
+
         # Metadata allows us to filter later (e.g., only show me SUCCESSFUL examples)
         metadata = {
             "timestamp": timestamp,
             "success": success,
             "type": "execution"
         }
-        
+
         # We store the task as the document, but embed the combined context
         document = json.dumps({
             "task": task,
             "code_snippet": code,
             "result_summary": result
         })
-        
+
         self.history_collection.add(
             documents=[document],
             metadatas=[metadata],
@@ -100,21 +100,21 @@ class EpisodicMemory:
         Retrieves relevant past experiences and rules for the current task.
         """
         print(f"🔍 Searching memory for: '{current_task}'...")
-        
+
         # 1. Find similar past tasks
         history = self.history_collection.query(
             query_texts=[current_task],
             n_results=n_results,
             # content=True filters for successes if you want
-            where={"success": True} 
+            where={"success": True}
         )
-        
+
         # 2. Find relevant Golden Rules
         rules = self.rules_collection.query(
             query_texts=[current_task],
             n_results=n_results
         )
-        
+
         return {
             "past_solutions": history['documents'][0],
             "relevant_rules": rules['documents'][0]
@@ -126,7 +126,7 @@ class EpisodicMemory:
 Here is how you update your main loop to include the memory. This creates the **ELF** (Emergent Learning Framework) loop: `Retrieve -> Plan -> Execute -> Reflect -> Store`.
 
 1. **Prerequisites:**
-`pip install chromadb`
+`pdm add chromadb`
 
 2. **Updated Workflow Code:**
 
@@ -163,9 +163,9 @@ print("🤖 Solution:\n", response)
 # (In a real loop, you'd run the code, check for errors, and use that as 'success')
 was_successful = True # Mock result
 memory.remember_execution(
-    task=current_task, 
-    code=response, 
-    result="Build successful", 
+    task=current_task,
+    code=response,
+    result="Build successful",
     success=was_successful
 )
 if was_successful:

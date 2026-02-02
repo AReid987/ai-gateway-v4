@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Workspace Horizontal Split</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19e66b",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112117",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for terminal feel */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0d0d; 
+            border-left: 1px solid #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #29382f; 
+            border: 2px solid #0d0d0d;
+            border-radius: 0;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #19e66b; 
+        }
+        
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        .tmux-arrow-right {
+            width: 0; 
+            height: 0; 
+            border-top: 16px solid transparent;
+            border-bottom: 16px solid transparent;
+            border-left: 12px solid #19e66b;
+        }
+        
+        .tmux-arrow-right-dark {
+            width: 0; 
+            height: 0; 
+            border-top: 16px solid transparent;
+            border-bottom: 16px solid transparent;
+            border-left: 12px solid #29382f;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex items-center justify-center p-4 md:p-8">
+<!-- Terminal Window Container -->
+<div class="w-full max-w-[1200px] h-[85vh] flex flex-col rounded-sm overflow-hidden border border-[#29382f] shadow-[0_20px_50px_rgba(0,0,0,0.5)] bg-[#0d0d0d] relative">
+<!-- Header / Window Chrome -->
+<header class="flex items-center justify-between bg-[#111814] border-b border-[#29382f] px-4 py-2 select-none h-12">
+<div class="flex items-center gap-3">
+<div class="text-primary flex items-center">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+</div>
+<h1 class="text-gray-200 text-sm font-bold tracking-wide">Omni-Flow Agent Terminal v2.4.0</h1>
+</div>
+<div class="flex gap-2">
+<button class="size-3 rounded-full bg-[#29382f] hover:bg-yellow-500 transition-colors cursor-pointer group flex items-center justify-center">
+<span class="material-symbols-outlined text-[8px] opacity-0 group-hover:opacity-100 text-black">remove</span>
+</button>
+<button class="size-3 rounded-full bg-[#29382f] hover:bg-green-500 transition-colors cursor-pointer group flex items-center justify-center">
+<span class="material-symbols-outlined text-[8px] opacity-0 group-hover:opacity-100 text-black">check_box_outline_blank</span>
+</button>
+<button class="size-3 rounded-full bg-[#29382f] hover:bg-red-500 transition-colors cursor-pointer group flex items-center justify-center">
+<span class="material-symbols-outlined text-[8px] opacity-0 group-hover:opacity-100 text-black">close</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area (Split Panes) -->
+<main class="flex-1 flex flex-col min-h-0 relative">
+<!-- Pane 1: Cognition -->
+<section class="flex-1 flex flex-col min-h-0 bg-[#1a1a1a] relative group">
+<!-- Sticky Header -->
+<div class="sticky top-0 z-10 flex items-center justify-between px-4 py-1.5 bg-[#1a1a1a] border-b border-[#29382f] shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#9db8a8] text-[16px]">psychology</span>
+<h2 class="text-[#9db8a8] text-xs font-bold tracking-wider uppercase">[PANE 1: COGNITION]</h2>
+</div>
+<div class="flex gap-2">
+<span class="text-[10px] text-[#9db8a8] opacity-50 font-mono">PID: 4921</span>
+<span class="w-2 h-2 rounded-full bg-primary/50 animate-pulse"></span>
+</div>
+</div>
+<!-- Pane Content (Logs) -->
+<div class="flex-1 overflow-y-auto p-4 font-mono text-sm space-y-4">
+<!-- Log Item -->
+<div class="flex gap-4 opacity-80 hover:opacity-100 transition-opacity">
+<span class="text-primary/30 shrink-0 text-xs pt-1">14:02:01.452</span>
+<div class="text-[#9db8a8] leading-relaxed">
+<span class="text-primary font-bold">REASONING:</span> Analyzing user request: 'Set up Next.js with Clerk auth'.
+                            <br/><span class="text-[#9db8a8]/50 text-xs">&gt; Identifying intent from natural language input.</span>
+</div>
+</div>
+<!-- Log Item -->
+<div class="flex gap-4 opacity-80 hover:opacity-100 transition-opacity">
+<span class="text-primary/30 shrink-0 text-xs pt-1">14:02:02.105</span>
+<div class="text-[#9db8a8] leading-relaxed">
+<span class="text-primary font-bold">CONTEXT_LOAD:</span> Checking project manifest.
+                             <span class="bg-[#29382f] text-primary px-1 rounded text-xs mx-1">package.json</span>
+                             scanned. No existing auth provider found.
+                        </div>
+</div>
+<!-- Log Item (JSON snippet simulation) -->
+<div class="flex gap-4 opacity-90 hover:opacity-100 transition-opacity">
+<span class="text-primary/30 shrink-0 text-xs pt-1">14:02:03.881</span>
+<div class="text-[#9db8a8] w-full">
+<span class="text-primary font-bold">STATE_UPDATE:</span>
+<div class="mt-2 bg-[#141414] border border-[#29382f] p-3 rounded w-fit">
+<pre class="text-xs text-primary/80">{
+  "intent": "setup_auth",
+  "provider": "clerk",
+  "framework": "nextjs",
+  "priority": "high",
+  "actions": ["install_deps", "config_middleware"]
+}</pre>
+</div>
+</div>
+</div>
+<!-- Log Item -->
+<div class="flex gap-4 opacity-100">
+<span class="text-primary/30 shrink-0 text-xs pt-1">14:02:05.200</span>
+<div class="text-[#9db8a8] leading-relaxed">
+<span class="text-primary font-bold">STRATEGY:</span> Formulating execution plan. 
+                            <ul class="list-none pl-0 mt-2 space-y-1 text-primary/70 border-l-2 border-primary/20 pl-3">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-[12px]">check_circle</span> Install @clerk/nextjs dependency</li>
+<li class="flex items-center gap-2 opacity-50"><span class="material-symbols-outlined text-[12px]">radio_button_unchecked</span> Configure middleware.ts</li>
+<li class="flex items-center gap-2 opacity-50"><span class="material-symbols-outlined text-[12px]">radio_button_unchecked</span> Set environment variables</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Splitter Handle (Visual) -->
+<div class="h-2 bg-[#111] border-y border-[#29382f] cursor-row-resize flex items-center justify-center hover:bg-[#222] transition-colors group">
+<div class="flex gap-1">
+<div class="w-8 h-[1px] bg-[#444] group-hover:bg-primary/50"></div>
+<div class="w-8 h-[1px] bg-[#444] group-hover:bg-primary/50"></div>
+<div class="w-8 h-[1px] bg-[#444] group-hover:bg-primary/50"></div>
+</div>
+</div>
+<!-- Pane 2: Execution -->
+<section class="flex-1 flex flex-col min-h-0 bg-black">
+<!-- Sticky Header -->
+<div class="sticky top-0 z-10 flex items-center justify-between px-4 py-1.5 bg-black border-b border-[#29382f]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white text-[16px]">terminal</span>
+<h2 class="text-white text-xs font-bold tracking-wider uppercase">[PANE 2: EXECUTION]</h2>
+</div>
+<div class="flex gap-2">
+<span class="text-[10px] text-gray-500 font-mono">bash --login</span>
+</div>
+</div>
+<!-- Terminal Content -->
+<div class="flex-1 overflow-y-auto p-4 font-mono text-sm leading-relaxed">
+<!-- Previous command -->
+<div class="mb-6 group">
+<div class="flex flex-wrap items-center gap-2 text-white">
+<span class="text-primary font-bold">agent@omni-flow:~$</span>
+<span class="text-gray-300">npm list next</span>
+</div>
+<div class="text-gray-500 pl-0 mt-1">
+                            omni-app@0.1.0 /workspace/omni-app<br/>
+                            └── next@14.1.0
+                        </div>
+</div>
+<!-- Active command -->
+<div class="mb-2">
+<div class="flex flex-wrap items-center gap-2 text-white">
+<span class="text-primary font-bold">agent@omni-flow:~$</span>
+<span class="text-white font-bold">npm install @clerk/nextjs</span>
+</div>
+</div>
+<!-- Streaming Output -->
+<div class="text-gray-300 pl-0 space-y-1">
+<div class="flex items-center gap-2">
+<span class="text-gray-600">[1/4]</span>
+<span>Resolving packages...</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-gray-600">[2/4]</span>
+<span>Fetching @clerk/nextjs...</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-gray-600">[3/4]</span>
+<span>Linking dependencies...</span>
+</div>
+<div class="text-primary mt-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+                            added 15 packages in 3.2s
+                        </div>
+<div class="text-gray-500 italic">
+                            &gt; auditing 24 packages...
+                        </div>
+<div class="text-primary font-bold mt-1">
+                            &gt; found 0 vulnerabilities
+                        </div>
+</div>
+<!-- Prompt ready for next input -->
+<div class="mt-6 flex items-center gap-2 text-white">
+<span class="text-primary font-bold">agent@omni-flow:~$</span>
+<span class="w-2.5 h-5 bg-primary cursor-blink shadow-[0_0_8px_rgba(25,230,107,0.8)]"></span>
+</div>
+</div>
+</section>
+</main>
+<!-- TMUX Status Bar -->
+<footer class="bg-[#111] text-xs font-mono h-8 flex overflow-hidden">
+<!-- Left: Session Info (Active) -->
+<div class="flex h-full shrink-0">
+<div class="bg-primary text-black font-bold px-3 flex items-center h-full">
+                    [0] Omni-Flow
+                </div>
+<div class="tmux-arrow-right z-10 relative -mr-3"></div>
+</div>
+<!-- Inactive Tab -->
+<div class="flex h-full shrink-0 -ml-3 pl-6">
+<div class="bg-[#29382f] text-gray-300 px-3 flex items-center h-full hover:text-white cursor-pointer">
+                    [1] monitoring
+                </div>
+<div class="tmux-arrow-right-dark z-10"></div>
+</div>
+<!-- Middle: Space Filler -->
+<div class="flex-1 bg-[#111] flex items-center px-4 gap-4 text-gray-500 justify-end md:justify-start">
+<span class="hidden md:inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 1:bash*</span>
+<span class="hidden md:inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-gray-600"></span> 2:node</span>
+<span class="hidden md:inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-gray-600"></span> 3:logs</span>
+</div>
+<!-- Right: System Stats -->
+<div class="flex items-center h-full shrink-0">
+<div class="tmux-arrow-right-dark transform rotate-180 border-l-[#111]"></div>
+<div class="flex items-center h-full bg-[#29382f] px-3 text-primary gap-4 font-bold border-l-4 border-[#111]">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">memory</span>
+<span class="hidden sm:inline">12%</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">sd_storage</span>
+<span class="hidden sm:inline">402MB</span>
+</div>
+</div>
+<div class="bg-primary text-black font-bold px-3 flex items-center h-full gap-1 ml-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>14:02</span>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

@@ -37,7 +37,7 @@ class TmuxOrchestrator:
         """
         self.server = libtmux.Server()
         self.session_name = session_name
-        
+
         # Find existing session or create a new one
         try:
             self.session = self.server.find_where({"session_name": session_name})
@@ -51,7 +51,7 @@ class TmuxOrchestrator:
     def create_agent_environment(self, task_name: str, worktree_path: str) -> Dict[str, any]:
         """
         Creates a dedicated tmux window for an agent, splits it, and sets the CWD.
-        
+
         Layout:
         -------------------
         |     ACTION      |  (Pane 0: Where the agent types commands)
@@ -62,7 +62,7 @@ class TmuxOrchestrator:
         """
         # Sanitize window name
         window_name = f"task-{task_name}"
-        
+
         # Check if window already exists
         if self.session.find_where({"window_name": window_name}):
             print(f"⚠️  Window {window_name} already exists.")
@@ -70,11 +70,11 @@ class TmuxOrchestrator:
         # Create new window
         print(f"🪟 Spawning terminal for: {task_name}")
         window = self.session.new_window(attach=False, window_name=window_name)
-        
+
         # Rename the default pane and set directory
         main_pane = window.attached_pane
         self._set_pane_cwd(main_pane, worktree_path)
-        
+
         # Split window vertically to create a "Monitor" pane
         monitor_pane = window.split_window(vertical=True)
         self._set_pane_cwd(monitor_pane, worktree_path)
@@ -114,7 +114,7 @@ class TmuxOrchestrator:
         window = self.session.find_where({"window_name": window_name})
         if not window:
             return None
-        
+
         panes = window.panes
         return {
             "window": window,
@@ -180,7 +180,7 @@ else:
 
 To run this specifically, you need:
 
-1. `pip install libtmux`
+1. `pdm add libtmux`
 
 2. **Tmux installed** on your OS (`sudo apt install tmux` or `brew install tmux`).
 

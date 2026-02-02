@@ -42,7 +42,7 @@ from litellm import completion
 # --- Configuration & Observability ---
 # 1. Integrate Helicone/Portkey via LiteLLM Callbacks
 # This automatically logs all requests to your Observability Provider
-litellm.success_callback = ["helicone"] 
+litellm.success_callback = ["helicone"]
 litellm.failure_callback = ["helicone"]
 # Ensure you have these ENV variables set:
 # HELICONE_API_KEY=sk-...
@@ -62,7 +62,7 @@ class IntelligentRouter:
         # Define model tiers
         self.strong_models = ["anthropic/claude-3-5-sonnet-20240620", "openai/gpt-4o"]
         self.fast_models = ["openai/gpt-4o-mini", "groq/llama3-70b-8192"]
-        
+
         # Regex patterns that imply complexity (Code, Math, Reasoning)
         self.complex_patterns = [
             r"def\s+", r"class\s+", r"import\s+", r"function", # Coding
@@ -76,26 +76,26 @@ class IntelligentRouter:
         Real RoRF uses a Random Forest Classifier here. We use a heuristic proxy.
         """
         full_text = " ".join([str(m.get("content", "")) for m in messages]).lower()
-        
+
         score = 0.0
         # Factor 1: Length (Longer contexts often need smarter models)
         if len(full_text) > 2000: score += 0.3
         if len(full_text) > 8000: score += 0.3
-        
+
         # Factor 2: Key Terms
         matches = 0
         for pattern in self.complex_patterns:
             if re.search(pattern, full_text):
                 matches += 1
-        
+
         score += (matches * 0.1)
         return min(score, 1.0)
     def route(self, messages: List[Dict[str, str]], requested_model: str = None) -> Dict[str, Any]:
         # If client specifically requests a routing mode (e.g., "router-auto"), we intervene.
         # Otherwise, we might just pass through the requested model.
-        
+
         complexity_score = self.analyze_complexity(messages)
-        
+
         # Threshold: 0.5 (Adjust based on your preference)
         if complexity_score >= 0.5:
             decision = "strong"
@@ -129,14 +129,14 @@ class ChatCompletionRequest(BaseModel):
 async def chat_completions(request: ChatCompletionRequest):
     try:
         start_time = time.time()
-        
+
         # Step A: Routing Logic
         # We only route if the model is generic or explicitly asks for routing
         route_info = router.route([m.dict() for m in request.messages])
-        
+
         selected_model = route_info["primary"]
         fallback_models = route_info["fallbacks"]
-        
+
         # Step B: Prepare Metadata for Helicone/Portkey
         # This will appear in your observability dashboard as custom properties
         metadata = {
@@ -180,7 +180,7 @@ if __name__ == "__main__":
 **Install Dependencies:**
 
 ```bash
-pip install fastapi uvicorn litellm
+pdm add fastapi uvicorn litellm
 ```
 
 **Set Environment Variables (Mac/Linux):**

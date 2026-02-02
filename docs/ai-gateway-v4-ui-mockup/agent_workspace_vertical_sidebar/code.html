@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Workspace - Vertical Sidebar</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19e66b",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112117",
+                        "surface-dark": "#0e1511",
+                        "border-dark": "#2e4538",
+                        "text-secondary": "#9db8a8"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111814; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e4538; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3c5345; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden h-screen flex w-full">
+<!-- Global Navigation Rail -->
+<aside class="w-16 flex flex-col items-center py-6 border-r border-border-dark bg-surface-dark shrink-0 z-20">
+<div class="mb-8">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="Abstract green geometric logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAez7spS7jNPYxzrgeeLTvpOUpo6PEwQ0WHS_MEdZ8bQWGFefaD4BDLxs9WtkLJwjCzP8w029Nla25i6aIYvLMLefYxDL9n0CdYyX4dn7z-SPFqwt54pnhrV1EgrJUfB4Lkw-zGH9ilBv9Y1B3xp2UeX2lbi9j1vB-A0x5f5qQEetpMr8Jv-GQTKp735GhrJOPG7a-vFmlVXy7u3Tq9Ow1CdC56-GssqH7gTo0StZhBg-k5joZYUjzpFfpoNBTecjMGwNm0V5er3h0");'></div>
+</div>
+<nav class="flex flex-col gap-6 w-full items-center">
+<button class="flex items-center justify-center p-2 rounded text-primary bg-primary/10 hover:bg-primary/20 transition-colors group relative">
+<span class="material-symbols-outlined text-[24px]">terminal</span>
+<span class="absolute left-14 bg-surface-dark border border-border-dark px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 pointer-events-none">Workspace</span>
+</button>
+<button class="flex items-center justify-center p-2 rounded text-text-secondary hover:text-white hover:bg-white/5 transition-colors group relative">
+<span class="material-symbols-outlined text-[24px]">smart_toy</span>
+<span class="absolute left-14 bg-surface-dark border border-border-dark px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 pointer-events-none">Agents</span>
+</button>
+<button class="flex items-center justify-center p-2 rounded text-text-secondary hover:text-white hover:bg-white/5 transition-colors group relative">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+<span class="absolute left-14 bg-surface-dark border border-border-dark px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 pointer-events-none">Logs</span>
+</button>
+<button class="flex items-center justify-center p-2 rounded text-text-secondary hover:text-white hover:bg-white/5 transition-colors group relative">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="absolute left-14 bg-surface-dark border border-border-dark px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 pointer-events-none">Settings</span>
+</button>
+</nav>
+<div class="mt-auto flex flex-col gap-6 w-full items-center">
+<button class="flex items-center justify-center p-2 rounded text-text-secondary hover:text-white hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[24px]">account_circle</span>
+</button>
+</div>
+</aside>
+<!-- PANE 1: COGNITION (30%) -->
+<div class="w-[350px] md:w-[30%] flex flex-col border-r border-border-dark bg-[#111814] relative z-10 shrink-0">
+<!-- Header -->
+<div class="h-16 border-b border-border-dark flex items-center justify-between px-5 shrink-0 bg-[#111814]/90 backdrop-blur-sm sticky top-0">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">psychology</span>
+<h2 class="text-white text-base font-bold tracking-tight">Cognition Stream</h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="animate-pulse h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_rgba(25,230,107,0.6)]"></span>
+<span class="text-primary text-xs font-medium">Thinking</span>
+</div>
+</div>
+<!-- Scrollable Stream -->
+<div class="flex-1 overflow-y-auto p-4 space-y-4">
+<!-- Context Block -->
+<div class="border border-border-dark bg-white/5 rounded p-3">
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-mono text-text-secondary uppercase tracking-wider">Goal</span>
+<span class="text-xs font-mono text-primary">ID: #REQ-9281</span>
+</div>
+<p class="text-sm text-white leading-relaxed">
+                    Parse user request "Show me active instances in US-East with high CPU load" and execute diagnostics.
+                </p>
+</div>
+<!-- Timeline -->
+<div class="relative pl-4 border-l border-border-dark ml-2 space-y-6 py-2">
+<!-- Step 1 -->
+<div class="relative group">
+<div class="absolute -left-[21px] top-1 h-3 w-3 rounded-full border-2 border-border-dark bg-[#111814] group-hover:border-text-secondary transition-colors"></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-mono text-text-secondary bg-white/5 px-1.5 py-0.5 rounded text-primary/80">[PLANNING]</span>
+<span class="text-xs text-text-secondary">00:00:12ms</span>
+</div>
+<p class="text-sm text-white font-light">Parsing user intent from natural language input using NLP-v4 model.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative group">
+<div class="absolute -left-[21px] top-1 h-3 w-3 rounded-full border-2 border-border-dark bg-[#111814] group-hover:border-text-secondary transition-colors"></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-mono text-text-secondary bg-white/5 px-1.5 py-0.5 rounded text-blue-400/80">[ANALYSIS]</span>
+<span class="text-xs text-text-secondary">00:00:45ms</span>
+</div>
+<p class="text-sm text-white font-light">Identifying key parameters: <span class="text-primary font-mono text-xs">region='us-east-1'</span>, <span class="text-primary font-mono text-xs">metric='cpu_utilization'</span>, <span class="text-primary font-mono text-xs">threshold='&gt;80%'</span>.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative group">
+<div class="absolute -left-[21px] top-1 h-3 w-3 rounded-full border-2 border-primary bg-primary shadow-[0_0_8px_rgba(25,230,107,0.4)]"></div>
+<div class="flex flex-col gap-2 p-3 rounded bg-surface-dark border border-border-dark shadow-sm">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-mono text-text-secondary bg-primary/20 text-primary px-1.5 py-0.5 rounded">[DECISION]</span>
+<span class="text-xs text-primary font-medium">Current Step</span>
+</div>
+<p class="text-sm text-white">Selected tool: <span class="font-semibold text-white">AWS SDK (Boto3)</span> via Python environment.</p>
+<!-- Progress Bar Component -->
+<div class="mt-2">
+<div class="flex justify-between text-[10px] uppercase text-text-secondary mb-1">
+<span>Confidence Score</span>
+<span class="text-white">92%</span>
+</div>
+<div class="h-1 w-full bg-white/10 rounded overflow-hidden">
+<div class="h-full bg-primary w-[92%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative group opacity-50">
+<div class="absolute -left-[21px] top-1 h-3 w-3 rounded-full border-2 border-border-dark bg-[#111814]"></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-mono text-text-secondary bg-white/5 px-1.5 py-0.5 rounded">[ACTION]</span>
+<span class="text-xs text-text-secondary">Pending</span>
+</div>
+<p class="text-sm text-white font-light">Generate Python script to fetch EC2 metrics.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Stat -->
+<div class="border-t border-border-dark p-3 bg-surface-dark flex justify-between items-center text-xs text-text-secondary font-mono">
+<span>Model: GPT-4o-Mini</span>
+<span>Ctx: 4.2k/128k</span>
+</div>
+</div>
+<!-- PANE 2: EXECUTION (70%) -->
+<div class="flex-1 flex flex-col bg-[#050806] min-w-0">
+<!-- Header -->
+<div class="h-16 border-b border-border-dark flex items-center justify-between px-6 bg-[#0e1511] shrink-0">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">terminal</span>
+<h2 class="text-white text-lg font-bold tracking-tight">System Shell</h2>
+</div>
+<div class="h-4 w-px bg-border-dark mx-2"></div>
+<div class="flex items-center gap-2 px-2 py-1 rounded bg-white/5 border border-white/5">
+<span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+<span class="text-xs font-mono text-text-secondary">SSH: 192.168.1.42</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-white/5 rounded text-text-secondary transition-colors" title="Download Logs">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+<button class="p-2 hover:bg-white/5 rounded text-text-secondary transition-colors" title="Split View">
+<span class="material-symbols-outlined text-[20px]">vertical_split</span>
+</button>
+<button class="p-2 hover:bg-white/5 rounded text-text-secondary transition-colors" title="Maximize">
+<span class="material-symbols-outlined text-[20px]">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Terminal Output -->
+<div class="flex-1 overflow-y-auto p-6 font-mono text-sm leading-relaxed" style='font-family: "JetBrains Mono", monospace;'>
+<!-- Previous output -->
+<div class="mb-4 text-text-secondary opacity-70">
+<div class="flex gap-2">
+<span class="text-primary">agent@omni-flow:~/workspace $</span>
+<span class="text-white">init_diagnostics.sh --verbose</span>
+</div>
+<div class="mt-1 pl-4 border-l-2 border-white/10">
+<p>[INFO] Initializing environment variables...</p>
+<p>[INFO] Loading configuration from /etc/omni/config.yaml...</p>
+<p>[SUCCESS] Environment ready.</p>
+</div>
+</div>
+<!-- Active Command Block -->
+<div class="bg-[#111814] border border-border-dark rounded-lg p-4 mb-4 shadow-lg">
+<div class="flex justify-between items-start mb-2 border-b border-white/5 pb-2">
+<span class="text-xs uppercase text-text-secondary tracking-widest">Script Execution</span>
+<span class="text-xs text-primary animate-pulse">Running...</span>
+</div>
+<div class="text-gray-300">
+<p><span class="text-blue-400">import</span> boto3</p>
+<p><span class="text-blue-400">from</span> datetime <span class="text-blue-400">import</span> datetime, timedelta</p>
+<p class="text-gray-500 italic"># Connecting to CloudWatch</p>
+<p>cloudwatch = boto3.client(<span class="text-green-400">'cloudwatch'</span>, region_name=<span class="text-green-400">'us-east-1'</span>)</p>
+<p>response = cloudwatch.get_metric_statistics(</p>
+<p class="pl-4">Namespace=<span class="text-green-400">'AWS/EC2'</span>,</p>
+<p class="pl-4">MetricName=<span class="text-green-400">'CPUUtilization'</span>,</p>
+<p class="pl-4">...</p>
+</div>
+</div>
+<!-- Log Stream -->
+<div class="space-y-1">
+<div class="flex gap-2">
+<span class="text-gray-500">14:02:21</span>
+<span class="text-blue-400">[NET]</span>
+<span class="text-white">Establishing secure connection to AWS API Gateway...</span>
+</div>
+<div class="flex gap-2">
+<span class="text-gray-500">14:02:22</span>
+<span class="text-green-400">[AUTH]</span>
+<span class="text-white">Handshake successful. Session token validated.</span>
+</div>
+<div class="flex gap-2">
+<span class="text-gray-500">14:02:23</span>
+<span class="text-yellow-400">[WARN]</span>
+<span class="text-white">Rate limit approaching for endpoint: <span class="bg-white/10 px-1 rounded text-xs">DescribeInstances</span></span>
+</div>
+<div class="flex gap-2">
+<span class="text-gray-500">14:02:24</span>
+<span class="text-blue-400">[DATA]</span>
+<span class="text-white">Retrieved 42 instances. Filtering for CPU &gt; 80%...</span>
+</div>
+<div class="flex gap-2">
+<span class="text-gray-500">14:02:24</span>
+<span class="text-primary font-bold">[RES]</span>
+<span class="text-white">Found 3 critical instances:</span>
+</div>
+<div class="pl-[70px] text-text-secondary text-xs">
+<p>├─ i-0391283abc (98% CPU)</p>
+<p>├─ i-0912831xyz (89% CPU)</p>
+<p>└─ i-1293812def (84% CPU)</p>
+</div>
+</div>
+<!-- Cursor Line -->
+<div class="mt-4 flex gap-2 items-center">
+<span class="text-primary font-bold">agent@omni-flow:~/workspace $</span>
+<span class="h-5 w-2.5 bg-primary animate-pulse"></span>
+</div>
+</div>
+<!-- Action Bar / Input Area -->
+<div class="h-16 border-t border-border-dark bg-[#0e1511] p-3 flex items-center gap-3 shrink-0">
+<div class="flex-1 bg-[#111814] h-full border border-border-dark rounded flex items-center px-3 group focus-within:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">chevron_right</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-white placeholder-text-secondary/50 font-mono text-sm h-full" placeholder="Enter command or natural language instruction..." type="text"/>
+</div>
+<button class="h-full px-4 rounded bg-primary text-[#0e1511] font-bold text-sm uppercase tracking-wide hover:bg-primary/90 flex items-center gap-2">
+<span>Execute</span>
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</button>
+<button class="h-full aspect-square rounded bg-[#111814] border border-border-dark text-red-400 hover:bg-red-400/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">stop</span>
+</button>
+</div>
+</div>
+</body></html>

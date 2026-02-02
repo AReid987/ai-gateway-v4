@@ -10,6 +10,13 @@ tags: []
 coverImage: null
 ---
 
+Based on latest documentation (Jan 2026):
+
+## General Limits
+- **Requests Per Minute (RPM):** 30
+- **Requests Per Day (RPD):** 14,400
+- **Tokens Per Minute (TPM):** 40,000
+
 ### Current Limits
 
 | Model                                         | Requests per Minute | Requests per Day | Tokens per Minute      | Tokens per Day        |

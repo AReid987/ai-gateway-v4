@@ -45,9 +45,12 @@ def generate_config():
 
     config = {
         "model_list": [
-            # TIER 1: HIVE ARCHITECT
+            # =================================================================
+            # TIER 1: HIVE ARCHITECT (High Intelligence)
+            # Strategy: Load Balanced (Z.ai, Kimi, Gemini)
+            # =================================================================
             {
-                "model_name": "hive-architect",
+                "model_name": "hive-architect", # Gemini 1.5 Pro
                 "litellm_params": {
                     "model": "gemini/gemini-1.5-pro-latest",
                     "api_key": "os.environ/GEMINI_API_KEY",
@@ -57,26 +60,76 @@ def generate_config():
                 }
             },
             {
-                "model_name": "hive-architect",
+                "model_name": "hive-architect-kimi", # Kimi K2.5
                 "litellm_params": {
-                    "model": best_free_or_id,
-                    "api_key": "os.environ/OPENROUTER_API_KEY"
+                    "model": "openai/moonshot-v1-8k",
+                    "api_base": "https://api.moonshot.ai/v1",
+                    "api_key": "os.environ/KIMI_API_KEY"
                 }
             },
-            # TIER 1.5: HIVE ARCHITECT (Z.AI)
-            # Priority: Quota Managed
             {
-                "model_name": "hive-architect-zai",
+                "model_name": "hive-architect-zai", # Z.ai GLM-4.7
                 "litellm_params": {
-                    "model": "openai/glm-4.7", # Z.ai uses openai-compatible endpoint
+                    "model": "openai/glm-4.7",
                     "api_base": "https://api.z.ai/api/paas/v4/chat/completions",
                     "api_key": "os.environ/ZAI_API_KEY"
                 }
             },
 
-            # TIER 2: HIVE WORKER
+            # =================================================================
+            # TIER 2: HIVE WORKER (Reliable & Cost Effective)
+            # Strategy: OpenRouter Best Free & Mistral
+            # =================================================================
             {
                 "model_name": "hive-worker",
+                "litellm_params": {
+                    "model": best_free_or_id,
+                    "api_key": "os.environ/OPENROUTER_API_KEY"
+                }
+            },
+            {
+                "model_name": "hive-worker",
+                "litellm_params": {
+                    "model": "openrouter/mistralai/mistral-large-2407", # Example Mistral Large via OR
+                    "api_key": "os.environ/OPENROUTER_API_KEY"
+                }
+            },
+             {
+                "model_name": "hive-worker",
+                "litellm_params": {
+                     "model": second_best_or_id,
+                     "api_key": "os.environ/OPENROUTER_API_KEY"
+                }
+            },
+
+            # =================================================================
+            # TIER 3: GENERAL WORKER (Fallback / Specific Providers)
+            # Strategy: Huggingface, Github, Cloudflare, Groq, Flash
+            # =================================================================
+            {
+                "model_name": "hive-worker-tier3",
+                "litellm_params": {
+                    "model": "huggingface/meta-llama/Meta-Llama-3-8B-Instruct",
+                    "api_key": "os.environ/HUGGINGFACE_API_KEY"
+                }
+            },
+            {
+                "model_name": "hive-worker-tier3",
+                "litellm_params": {
+                    "model": "github/gpt-4o",
+                    "api_key": "os.environ/GITHUB_TOK_API_KEY"
+                }
+            },
+            {
+                "model_name": "hive-worker-tier3",
+                "litellm_params": {
+                    "model": "cloudflare/@cf/meta/llama-3-8b-instruct",
+                    "api_base": "https://api.cloudflare.com/client/v4/accounts/{os.environ/CLOUDFLARE_ACCOUNT_ID}/ai/run",
+                    "api_key": "os.environ/CLOUDFLARE_API_KEY"
+                }
+            },
+            {
+                "model_name": "hive-worker-tier3",
                 "litellm_params": {
                     "model": "groq/llama3-70b-8192",
                     "api_key": "os.environ/GROQ_API_KEY",
@@ -85,7 +138,7 @@ def generate_config():
                 }
             },
             {
-                "model_name": "hive-worker",
+                "model_name": "hive-worker-tier3",
                 "litellm_params": {
                     "model": "gemini/gemini-1.5-flash-latest",
                     "api_key": "os.environ/GEMINI_API_KEY",
@@ -93,15 +146,11 @@ def generate_config():
                     "tpm": 250000
                 }
             },
-            {
-                "model_name": "hive-worker",
-                "litellm_params": {
-                     "model": second_best_or_id,
-                     "api_key": "os.environ/OPENROUTER_API_KEY"
-                }
-            },
-            # TIER 3: HIVE SLM (Distributed Cluster)
-            # Strat: Exo Cluster (Local/P2P) -> Local Ollama Fallback
+
+            # =================================================================
+            # TIER 4: HIVE SLM (Distributed Cluster)
+            # Strat: Exo Cluster (Local/P2P)
+            # =================================================================
             {
                 "model_name": "hive-slm",
                 "litellm_params": {

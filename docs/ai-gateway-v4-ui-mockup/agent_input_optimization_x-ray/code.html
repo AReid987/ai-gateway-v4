@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Input Optimization X-Ray - Omni-Flow AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                        "surface-dark": "#1a222d",
+                        "surface-dark-lighter": "#242e3b",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for code blocks */
+        .code-scroll::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .code-scroll::-webkit-scrollbar-track {
+            background: #1a222d;
+        }
+        .code-scroll::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        .code-scroll::-webkit-scrollbar-thumb:hover {
+            background: #4b5563;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white font-display overflow-hidden flex flex-col h-screen">
+<!-- Header Section -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#293038] px-6 py-3 bg-[#111418]">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Omni-Flow AI</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-[#9dabb8] hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Dashboard</a>
+<a class="text-[#9dabb8] hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Orchestrator</a>
+<a class="text-[#9dabb8] hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Agents</a>
+<a class="text-white text-sm font-medium leading-normal" href="#">Debugger</a>
+<a class="text-[#9dabb8] hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-[#293038] rounded-full px-3 py-1.5 border border-[#374151]">
+<span class="material-symbols-outlined text-[#9dabb8] text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-white placeholder-[#9dabb8] w-48" placeholder="Search sessions..."/>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-8 border border-[#374151]" data-alt="User profile avatar gradient" style="background-image: linear-gradient(135deg, #197fe6 0%, #111921 100%);"></div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex flex-col flex-1 overflow-hidden">
+<!-- Breadcrumbs & Heading -->
+<div class="px-6 py-4 border-b border-[#293038] bg-[#111418]">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-sm">
+<a class="text-[#9dabb8] hover:text-primary transition-colors" href="#">Omni-Flow</a>
+<span class="text-[#9dabb8] material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="text-[#9dabb8] hover:text-primary transition-colors" href="#">Debugger</a>
+<span class="text-[#9dabb8] material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-medium">Session #4029</span>
+</div>
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div>
+<h1 class="text-white text-3xl font-bold leading-tight tracking-[-0.033em] flex items-center gap-3">
+                            Agent Input Optimization X-Ray
+                            <span class="px-2 py-0.5 rounded text-xs font-mono bg-primary/20 text-primary border border-primary/30 uppercase tracking-wider">Live View</span>
+</h1>
+<p class="text-[#9dabb8] text-sm mt-1">Visualize how Omni-Flow transforms raw noise into clean agent context.</p>
+</div>
+<!-- KPI Cards (Compact) -->
+<div class="flex gap-4">
+<div class="flex flex-col bg-[#1a222d] border border-[#293038] rounded-lg px-4 py-2 min-w-[140px]">
+<span class="text-[#9dabb8] text-xs font-medium uppercase tracking-wider">Token Reduction</span>
+<div class="flex items-end gap-2">
+<span class="text-white text-xl font-bold font-mono">-85%</span>
+<span class="text-green-500 text-xs mb-1 font-mono">(-4,250)</span>
+</div>
+</div>
+<div class="flex flex-col bg-[#1a222d] border border-[#293038] rounded-lg px-4 py-2 min-w-[140px]">
+<span class="text-[#9dabb8] text-xs font-medium uppercase tracking-wider">Noise Filtered</span>
+<div class="flex items-end gap-2">
+<span class="text-white text-xl font-bold font-mono">92%</span>
+<span class="text-primary text-xs mb-1 font-mono">Clean</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Split View Container -->
+<div class="flex flex-1 overflow-hidden relative bg-[#0f0f12]">
+<!-- Left Panel: Raw Data -->
+<div class="flex-1 flex flex-col min-w-0 border-r border-[#293038]">
+<div class="px-4 py-2 bg-[#1a222d] border-b border-[#293038] flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#ef4444] text-[18px]">bug_report</span>
+<h3 class="text-[#9dabb8] text-sm font-mono font-medium uppercase tracking-wider">Raw Input (Human View)</h3>
+</div>
+<span class="text-[#596573] text-xs font-mono">5,241 Lines • 1.4MB</span>
+</div>
+<div class="flex-1 overflow-auto code-scroll relative bg-[#111418] p-4 font-mono text-xs leading-relaxed text-[#596573]">
+<!-- Simulated Raw HTML -->
+<div class="opacity-60 hover:opacity-100 transition-opacity duration-300">
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">1</span><span class="text-[#ef4444]">&lt;!DOCTYPE html&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">2</span><span>&lt;html lang="en" class="js-focus-visible" data-js-focus-visible=""&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">3</span><span>  &lt;head&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">4</span><span>    &lt;meta charset="utf-8"&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">5</span><span>    &lt;!-- 150 lines of tracking scripts omitted --&gt;</span></div>
+<div class="flex bg-[#293038]/30 -mx-4 px-4 border-l-2 border-[#ef4444]"><span class="w-8 text-[#293038] select-none text-right mr-4">6</span><span class="text-[#ef4444]">&lt;script src="https://analytics.tracker.com/v2/garbage.js"&gt;&lt;/script&gt;</span></div>
+<div class="flex bg-[#293038]/30 -mx-4 px-4 border-l-2 border-[#ef4444]"><span class="w-8 text-[#293038] select-none text-right mr-4">7</span><span class="text-[#ef4444]">&lt;script&gt;window.dataLayer = window.dataLayer || [];&lt;/script&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">8</span><span>    &lt;style&gt;.advertising-banner { display: block !important; z-index: 9999; }&lt;/style&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">9</span><span>    &lt;div class="wrapper-container-garbage-css main-layout-v3 promo-active"&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">10</span><span>      &lt;div id="promo-modal" class="modal fade show" tabindex="-1" role="dialog" aria-modal="true"&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">11</span><span>        &lt;!-- Marketing fluff content --&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">12</span><span>        &lt;h2 class="text-xl font-bold mb-4"&gt;Limited Time Offer!&lt;/h2&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">13</span><span>        &lt;button class="btn btn-primary btn-lg w-100" onclick="trackClick()"&gt;Buy Now&lt;/button&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">14</span><span>      &lt;/div&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">15</span><span>      &lt;div class="content-body"&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">16</span><span>          &lt;form action="/submit" method="POST" class="needs-validation" novalidate&gt;</span></div>
+<div class="flex bg-blue-900/10 -mx-4 px-4 border-l-2 border-primary"><span class="w-8 text-[#293038] select-none text-right mr-4">17</span><span class="text-white">&lt;label for="email" class="form-label"&gt;Email Address&lt;/label&gt;</span></div>
+<div class="flex bg-blue-900/10 -mx-4 px-4 border-l-2 border-primary"><span class="w-8 text-[#293038] select-none text-right mr-4">18</span><span class="text-white">&lt;input type="email" class="form-control" id="email" required&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">19</span><span>          &lt;/form&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">20</span><span>      &lt;/div&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">21</span><span>    &lt;/div&gt;</span></div>
+<div class="flex"><span class="w-8 text-[#293038] select-none text-right mr-4">...</span><span></span></div>
+</div>
+</div>
+<!-- Terminal Stack Trace -->
+<div class="h-48 border-t border-[#293038] bg-[#0d1117] flex flex-col">
+<div class="px-4 py-1.5 bg-[#1a222d] border-b border-[#293038] flex justify-between items-center">
+<span class="text-[#ef4444] text-xs font-mono font-bold uppercase">Console Error Stream</span>
+</div>
+<div class="flex-1 p-3 font-mono text-[11px] leading-tight overflow-y-auto code-scroll text-[#ef4444]">
+<p>Refused to load the script 'https://analytics.tracker.com/v2/garbage.js' because it violates the following Content Security Policy directive...</p>
+<p class="mt-1">Uncaught TypeError: Cannot read properties of undefined (reading 'trackClick')</p>
+<p class="ml-4 text-[#8b949e]">at HTMLButtonElement.onclick (index.html:13:54)</p>
+<p class="mt-1">Error: Timeout waiting for ad-server response (5000ms)</p>
+<p class="ml-4 text-[#8b949e]">at asyncLoader (main.js:402:12)</p>
+</div>
+</div>
+</div>
+<!-- Central X-Ray Effect Divider -->
+<div class="w-px bg-[#293038] relative flex items-center justify-center z-20 group cursor-col-resize">
+<div class="absolute inset-y-0 w-4 bg-transparent hover:bg-primary/5 cursor-col-resize"></div>
+<div class="size-8 bg-[#111418] border border-[#293038] rounded-full flex items-center justify-center shadow-lg group-hover:border-primary group-hover:text-primary transition-colors text-[#9dabb8]">
+<span class="material-symbols-outlined text-[16px]">compare_arrows</span>
+</div>
+</div>
+<!-- Right Panel: Agent Perception -->
+<div class="flex-1 flex flex-col min-w-0 bg-[#111921]">
+<div class="px-4 py-2 bg-[#1a222d] border-b border-[#293038] flex justify-between items-center border-l-4 border-l-primary">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">smart_toy</span>
+<h3 class="text-white text-sm font-mono font-medium uppercase tracking-wider">Agent Context (Pruned)</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-green-500/20 text-green-500 text-[10px] font-bold uppercase tracking-wide border border-green-500/20">Optimized</span>
+<span class="text-[#9dabb8] text-xs font-mono">152 Tokens</span>
+</div>
+</div>
+<div class="flex-1 overflow-auto code-scroll p-6 font-mono text-sm leading-relaxed text-[#c9d1d9] relative">
+<!-- Clean JSON View -->
+<div class="pl-4 border-l border-[#293038]">
+<div class="text-[#8b949e]">// Pruned DOM Tree</div>
+<div class="text-[#c9d1d9]">[</div>
+<div class="ml-4 bg-primary/5 p-2 rounded border border-primary/20 my-1 group hover:border-primary/50 transition-colors">
+<span class="text-[#79c0ff]">{</span>
+<div class="ml-4">
+<span class="text-[#d2a8ff]">"element"</span>: <span class="text-[#a5d6ff]">"form"</span>,
+                            </div>
+<div class="ml-4">
+<span class="text-[#d2a8ff]">"action"</span>: <span class="text-[#a5d6ff]">"submit_email"</span>,
+                            </div>
+<div class="ml-4">
+<span class="text-[#d2a8ff]">"children"</span>: <span class="text-[#79c0ff]">[</span>
+<div class="ml-4 p-1 rounded bg-primary/10 border-l-2 border-primary">
+<span class="text-[#79c0ff]">{</span>
+<span class="text-[#d2a8ff]">"input_type"</span>: <span class="text-[#a5d6ff]">"email"</span>,
+                                    <span class="text-[#d2a8ff]">"label"</span>: <span class="text-[#a5d6ff]">"Email Address"</span>,
+                                    <span class="text-[#d2a8ff]">"required"</span>: <span class="text-[#79c0ff]">true</span>
+<span class="text-[#79c0ff]">}</span>
+</div>
+<span class="text-[#79c0ff]">]</span>
+</div>
+<span class="text-[#79c0ff]">}</span>
+</div>
+<div class="ml-4 text-[#8b949e] my-2">// Navigation Pruned</div>
+<div class="ml-4 text-[#8b949e] my-2">// Ads Removed (12 nodes)</div>
+<div class="text-[#c9d1d9]">]</div>
+</div>
+<!-- Optimized Error Block -->
+<div class="mt-8">
+<div class="text-[#8b949e] mb-2">// Standardized Error Signal</div>
+<div class="bg-[#1a222d] border border-[#293038] rounded-lg p-4 flex gap-3 shadow-lg max-w-md">
+<div class="bg-red-500/10 rounded p-2 h-fit">
+<span class="material-symbols-outlined text-red-400 text-[20px]">error</span>
+</div>
+<div class="font-mono text-sm">
+<div class="text-red-400 font-bold mb-1">&lt;Error type="Timeout"&gt;</div>
+<div class="text-[#c9d1d9] pl-4">Service unresponsive &gt; 5000ms</div>
+<div class="text-red-400 font-bold mt-1">&lt;/Error&gt;</div>
+</div>
+</div>
+</div>
+<!-- Floating Tooltips / Connectors -->
+<!-- This simulates the X-Ray connection lines -->
+<div class="absolute top-20 -left-6 z-30 pointer-events-none hidden lg:block">
+<div class="flex items-center">
+<div class="w-6 h-[1px] bg-primary/50"></div>
+<div class="bg-primary text-white text-[10px] font-bold px-2 py-1 rounded shadow-lg shadow-primary/20 whitespace-nowrap">
+                                Noise Removed
+                            </div>
+</div>
+</div>
+<div class="absolute top-48 -left-6 z-30 pointer-events-none hidden lg:block">
+<div class="flex items-center">
+<div class="w-6 h-[1px] bg-primary/50"></div>
+<div class="bg-primary text-white text-[10px] font-bold px-2 py-1 rounded shadow-lg shadow-primary/20 whitespace-nowrap">
+                                Context Extracted
+                            </div>
+</div>
+</div>
+</div>
+</div>
+<!-- X-Ray Visual Overlay Elements (Absolute positioned for effect) -->
+<!-- Connection Line 1: Script tag to Removal -->
+<svg class="absolute top-0 left-0 w-full h-full pointer-events-none z-10 hidden lg:block opacity-30">
+<defs>
+<lineargradient id="grad1" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" style="stop-color:#ef4444;stop-opacity:0"></stop>
+<stop offset="50%" style="stop-color:#197fe6;stop-opacity:0.5"></stop>
+<stop offset="100%" style="stop-color:#197fe6;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<!-- Line from Raw Scripts to 'Noise Removed' tooltip area -->
+<path d="M 400 160 C 600 160, 600 100, 800 100" fill="none" stroke="url(#grad1)" stroke-dasharray="4 4" stroke-width="1"></path>
+<!-- Line from Raw Input to Clean JSON -->
+<path d="M 400 380 C 600 380, 600 240, 800 240" fill="none" opacity="0.6" stroke="#197fe6" stroke-width="1.5"></path>
+<circle cx="800" cy="240" fill="#197fe6" r="3"></circle>
+<circle cx="400" cy="380" fill="#596573" r="3"></circle>
+</svg>
+</div>
+</main>
+</body></html>

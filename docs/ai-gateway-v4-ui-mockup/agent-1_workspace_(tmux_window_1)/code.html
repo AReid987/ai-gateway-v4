@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent-1 Workspace (TMUX Window 1)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19e66b",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112117",
+                        "surface-dark": "#1a2e22",
+                        "surface-darker": "#0d140f",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for terminal vibe */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #112117; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2c4a3b; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3c6350; 
+        }
+        
+        /* Blinking cursor animation */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        /* Monospace font stack override for specific code sections if needed */
+        .font-mono-code {
+            font-family: 'Space Grotesk', 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden flex flex-col h-screen w-screen">
+<!-- Top Navigation / Breadcrumbs -->
+<header class="flex-none bg-surface-darker border-b border-[#2a4034] px-6 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#9db8a8] text-xl">terminal</span>
+<div class="flex flex-wrap items-baseline gap-2">
+<span class="text-[#9db8a8] text-sm font-medium tracking-wide">SESSION: omni-flow</span>
+<span class="text-[#557060] text-sm font-medium">/</span>
+<span class="text-white text-sm font-bold tracking-wide">WINDOW: agent-1 (Frontend)</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1 rounded bg-[#1a2e22] border border-[#2a4034]">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs text-primary font-medium">Agent Active</span>
+</div>
+</div>
+</header>
+<!-- Main Workspace Area -->
+<main class="flex-1 flex overflow-hidden p-2 gap-2 bg-[#050a07]">
+<!-- Left Pane: File Explorer -->
+<aside class="w-1/4 min-w-[250px] max-w-[400px] flex flex-col bg-surface-darker border border-[#2a4034] rounded-lg overflow-hidden relative group">
+<div class="bg-[#1a2e22] px-4 py-2 border-b border-[#2a4034] flex justify-between items-center">
+<span class="text-xs font-bold text-[#9db8a8] uppercase tracking-wider">File System</span>
+<span class="material-symbols-outlined text-[#9db8a8] text-sm">folder_open</span>
+</div>
+<div class="flex-1 overflow-y-auto p-2 font-mono-code text-sm">
+<!-- Root -->
+<div class="mb-2">
+<div class="flex items-center gap-2 px-2 py-1 text-white">
+<span class="material-symbols-outlined text-[#9db8a8] text-lg">folder</span>
+<span>.worktrees</span>
+</div>
+<!-- Subfolder (Active) -->
+<div class="ml-4 border-l border-[#2a4034] pl-2">
+<div class="flex items-center gap-2 px-2 py-1 bg-[#1a2e22] rounded text-primary">
+<span class="material-symbols-outlined text-primary text-lg">folder_open</span>
+<span class="font-bold">feat-ui</span>
+<span class="ml-auto text-[10px] bg-primary/20 text-primary px-1.5 rounded">git</span>
+</div>
+<!-- Files List -->
+<div class="ml-4 border-l border-[#2a4034] pl-2 mt-1 space-y-0.5">
+<div class="flex items-center gap-2 px-2 py-1 text-[#d1e0d9] hover:bg-[#1a2e22] rounded cursor-pointer group/file">
+<span class="material-symbols-outlined text-[#9db8a8] text-lg group-hover/file:text-white">folder</span>
+<span>src</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 text-[#d1e0d9] hover:bg-[#1a2e22] rounded cursor-pointer group/file">
+<span class="material-symbols-outlined text-[#9db8a8] text-lg group-hover/file:text-white">folder</span>
+<span>components</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 text-[#d1e0d9] hover:bg-[#1a2e22] rounded cursor-pointer group/file">
+<span class="material-symbols-outlined text-[#9db8a8] text-lg group-hover/file:text-white">folder</span>
+<span>tests</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 text-white bg-[#1a2e22]/50 rounded cursor-pointer">
+<span class="material-symbols-outlined text-yellow-500 text-lg">javascript</span>
+<span>package.json</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 text-[#d1e0d9] hover:bg-[#1a2e22] rounded cursor-pointer group/file">
+<span class="material-symbols-outlined text-blue-400 text-lg">code</span>
+<span>tsconfig.json</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 text-[#d1e0d9] hover:bg-[#1a2e22] rounded cursor-pointer group/file">
+<span class="material-symbols-outlined text-purple-400 text-lg">code</span>
+<span>App.tsx</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 text-[#d1e0d9] hover:bg-[#1a2e22] rounded cursor-pointer group/file">
+<span class="material-symbols-outlined text-gray-400 text-lg">description</span>
+<span>README.md</span>
+</div>
+</div>
+</div>
+<!-- Sibling Folder -->
+<div class="flex items-center gap-2 px-2 py-1 mt-1 text-[#6b8575] hover:text-[#9db8a8] cursor-pointer">
+<span class="material-symbols-outlined text-lg">folder</span>
+<span>main</span>
+</div>
+</div>
+</div>
+<!-- Pane Footer Info -->
+<div class="px-4 py-2 border-t border-[#2a4034] text-[10px] text-[#557060] flex justify-between">
+<span>7 items</span>
+<span>2.4 MB</span>
+</div>
+</aside>
+<!-- Right Pane: Terminal -->
+<section class="flex-1 flex flex-col bg-background-dark border border-primary/40 rounded-lg overflow-hidden shadow-[0_0_15px_-3px_rgba(25,230,107,0.1)] relative">
+<!-- Active Pane Indicator (Top Border Glow) -->
+<div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+<div class="bg-[#1a2e22] px-4 py-2 border-b border-[#2a4034] flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">terminal</span>
+<span class="text-xs font-bold text-white uppercase tracking-wider">Shell: zsh</span>
+</div>
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-[#2a4034]"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-[#2a4034]"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+</div>
+</div>
+<div class="flex-1 p-6 font-mono-code text-sm overflow-y-auto text-[#d1e0d9] leading-relaxed relative">
+<!-- Previous Commands -->
+<div class="opacity-60 mb-4">
+<div class="flex">
+<span class="text-primary font-bold mr-2">ai-agent@omni-flow:~/feat-ui$</span>
+<span>git checkout -b feat/dashboard-layout</span>
+</div>
+<div class="text-[#9db8a8] pl-2">Switched to a new branch 'feat/dashboard-layout'</div>
+</div>
+<!-- Current Active Command -->
+<div class="mb-4">
+<div class="flex items-center pb-2">
+<span class="text-primary font-bold mr-2">ai-agent@omni-flow:~/feat-ui$</span>
+<span class="text-white font-bold">npm install</span>
+</div>
+<!-- Command Output -->
+<div class="pl-2 space-y-1 font-normal text-sm">
+<div class="text-[#9db8a8]">[+] Fetching packages...</div>
+<div class="text-[#9db8a8]">[+] Resolving dependencies...</div>
+<div class="text-[#9db8a8]">[+] Verifying tree...</div>
+<div class="flex items-center gap-2 py-1">
+<div class="h-1 w-32 bg-[#2a4034] rounded overflow-hidden">
+<div class="h-full bg-primary w-[75%]"></div>
+</div>
+<span class="text-xs text-[#9db8a8]">75%</span>
+</div>
+<div class="text-white">added 142 packages in 2s</div>
+<div class="text-primary mt-2">found 0 vulnerabilities</div>
+</div>
+</div>
+<!-- Prompt -->
+<div class="flex items-center mt-6">
+<span class="text-primary font-bold mr-2">ai-agent@omni-flow:~/feat-ui$</span>
+<span class="text-white">npm run dev</span>
+<span class="w-2.5 h-5 bg-primary ml-1 cursor-blink block"></span>
+</div>
+<!-- Background Abstract pattern/hint -->
+<div class="absolute bottom-4 right-4 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-9xl text-white">code</span>
+</div>
+</div>
+</section>
+</main>
+<!-- TMUX Status Bar -->
+<footer class="flex-none bg-[#111814] text-[#9db8a8] text-xs font-mono-code border-t border-primary/30 select-none">
+<div class="flex justify-between items-stretch h-8">
+<!-- Left: Session Name -->
+<div class="flex items-center px-4 bg-primary text-black font-bold">
+                [omni-flow]
+            </div>
+<!-- Center: Windows List -->
+<div class="flex items-center flex-1 pl-4 gap-1">
+<div class="px-2 py-1 hover:text-white cursor-pointer">0:dashboard-main</div>
+<div class="px-3 py-1 bg-primary text-black font-bold rounded-sm flex items-center gap-1">
+<span>1:agent-1</span>
+<span class="text-[10px]">*</span>
+</div>
+<div class="px-2 py-1 hover:text-white cursor-pointer">2:logs-backend</div>
+<div class="px-2 py-1 hover:text-white cursor-pointer">3:db-monitor</div>
+</div>
+<!-- Right: System Info -->
+<div class="flex items-center bg-[#1a2e22] text-[#d1e0d9]">
+<div class="px-3 py-1 flex items-center gap-1 border-r border-black/20">
+<span class="material-symbols-outlined text-[14px]">dns</span>
+<span>aws-us-east-1</span>
+</div>
+<div class="px-3 py-1 flex items-center gap-1 border-r border-black/20">
+<span class="material-symbols-outlined text-[14px]">memory</span>
+<span>32%</span>
+</div>
+<div class="px-4 py-1 font-bold text-primary bg-[#0d140f] h-full flex items-center">
+                    14:32
+                </div>
+</div>
+</div>
+</footer>
+</body></html>

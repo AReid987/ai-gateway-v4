@@ -2,21 +2,39 @@ from typing import List, Dict, Any
 import asyncio
 from litellm import completion
 from .messaging import AsyncMessenger
-from .quota import ZaiQuotaManager
+from .quota import ZaiQuotaManager, KimiQuotaManager
 from brain.episodic import EpisodicMemory
 import json
+import random
 
 class Orchestrator:
     def __init__(self):
         self.messenger = AsyncMessenger()
-        self.quota_manager = ZaiQuotaManager()
+        self.zai_quota = ZaiQuotaManager()
+        self.kimi_quota = KimiQuotaManager()
         self.memory = EpisodicMemory()
 
     async def _select_architect_model(self) -> str:
-        """Selects the best Architect model based on Z.ai quota."""
-        if await self.quota_manager.can_use_zai():
-            return "hive-architect-zai"
-        return "hive-architect" # Fallback to Gemini 1.5 Pro
+        """
+        Selects the best Architect model based on Load Balancing (Round-Robin / Random).
+        Tier 1 Pool: Kimi, Z.ai, Gemini.
+        # TODO: Refactor hardcoded model list to use `litellm-config.yaml` or dynamic provider discovery.
+        """
+        candidates = []
+
+        # Check Quotas for constrained models
+        if await self.kimi_quota.can_use_kimi():
+            candidates.append("hive-architect-kimi")
+
+        if await self.zai_quota.can_use_zai():
+            candidates.append("hive-architect-zai")
+
+        # Gemini is assumed to be high-quota / always available as fallback/peer
+        candidates.append("hive-architect")
+
+        selected = random.choice(candidates)
+        print(f"[Orchestrator] Load Balancing: Selected {selected} from {candidates}")
+        return selected
 
     async def decompose_and_delegate(self, task_prompt: str) -> Dict[str, Any]:
         """
@@ -64,10 +82,14 @@ class Orchestrator:
             response_format={"type": "json_object"}
         )
 
-        # If we used Z.ai, record usage
+        # If we used a quota-managed model, record usage
         if architect_model == "hive-architect-zai":
-            await self.quota_manager.record_usage()
+            await self.zai_quota.record_usage()
+        elif architect_model == "hive-architect-kimi":
+            await self.kimi_quota.record_usage()
 
+        # TODO: Implement robust error handling for JSON parsing failures.
+        # Current implementation assumes valid JSON and will crash on malformed output.
         plan = json.loads(response.choices[0].message.content)
 
         if plan['complexity'] == 'simple':
@@ -95,6 +117,7 @@ class Orchestrator:
         """Executes a single subtask on the specified model tier."""
         try:
             print(f"[Orchestrator] Executing Subtask {subtask['id']} on {model}")
+            # TODO: Implement retry logic for network failures or model errors.
             response = completion(
                 model=model,
                 messages=[{"role": "user", "content": subtask['prompt']}]

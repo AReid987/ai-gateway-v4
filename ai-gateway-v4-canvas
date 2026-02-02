@@ -1,0 +1,43 @@
+{
+  "nodes": [
+    {
+      "type": "text",
+      "id": "1b43cf12-a7e2-49f7-b665-f13234a72149",
+      "x": 0,
+      "y": 0,
+      "width": 500,
+      "height": 300,
+      "text": "[[apps/gateway/src/main.py?range=0:0-30:0]]\n\n```py\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\nfrom dotenv import load_dotenv\nfrom .orchestrator import Orchestrator\nimport os\n\nload_dotenv()\n\napp = FastAPI(title=\"AI Gateway V4\", version=\"4.0.0\")\norchestrator = Orchestrator()\n\nclass TaskRequest(BaseModel):\n    task: str\n\n@app.get(\"/\")\ndef health_check():\n    return {\"status\": \"ok\", \"service\": \"gateway\", \"version\": \"4.0.0\"}\n\n@app.get(\"/v1/models\")\ndef list_models():\n    # Placeholder for LiteLLM integration\n    return {\"data\": [{\"id\": \"hive-architect\"}, {\"id\": \"hive-worker\"}, {\"id\": \"hive-slm\"}]}\n\n@app.post(\"/v1/orchestrate\")\nasync def orchestrate_task(request: TaskRequest):\n    try:\n        result = await orchestrator.decompose_and_delegate(request.task)\n        return result\n    except Exception as e:\n        raise HTTPException(status_code=500, detail=str(e))\n\n```"
+    },
+    {
+      "type": "file",
+      "id": "8b905dcc-ab4b-4989-b88b-15393f6c6866",
+      "x": 559.7681161653223,
+      "y": 21.767259177947196,
+      "width": 500,
+      "height": 300,
+      "file": "apps/gateway/src/config_generator.py"
+    },
+    {
+      "type": "text",
+      "id": "3102a21a-8dcc-4c89-b149-5eb94b950895",
+      "x": 16.357423775742745,
+      "y": -474.6826076864253,
+      "width": 500,
+      "height": 300,
+      "text": "[[apps/gateway/src/orchestrator.py?range=0:0-131:0]]\n\n```py\nfrom typing import List, Dict, Any\nimport asyncio\nfrom litellm import completion\nfrom .messaging import AsyncMessenger\nfrom .quota import ZaiQuotaManager, KimiQuotaManager\nfrom brain.episodic import EpisodicMemory\nimport json\nimport random\n\nclass Orchestrator:\n    def __init__(self):\n        self.messenger = AsyncMessenger()\n        self.zai_quota = ZaiQuotaManager()\n        self.kimi_quota = KimiQuotaManager()\n        self.memory = EpisodicMemory()\n\n    async def _select_architect_model(self) -> str:\n        \"\"\"\n        Selects the best Architect model based on Load Balancing (Round-Robin / Random).\n        Tier 1 Pool: Kimi, Z.ai, Gemini.\n        \"\"\"\n        candidates = []\n\n        # Check Quotas for constrained models\n        if await self.kimi_quota.can_use_kimi():\n            candidates.append(\"hive-architect-kimi\")\n\n        if await self.zai_quota.can_use_zai():\n            candidates.append(\"hive-architect-zai\")\n\n        # Gemini is assumed to be high-quota / always available as fallback/peer\n        candidates.append(\"hive-architect\")\n\n        selected = random.choice(candidates)\n        print(f\"[Orchestrator] Load Balancing: Selected {selected} from {candidates}\")\n        return selected\n\n    async def decompose_and_delegate(self, task_prompt: str) -> Dict[str, Any]:\n        \"\"\"\n        1. Recalls relevant context (Golden Rules) from Brain.\n        2. Analyzes task complexity using the Architect (Z.ai or Cloud).\n        3. Decomposes into subtasks if complex.\n        4. Delegates subtasks to the SLM Cluster (Exo).\n        5. Aggregates results.\n        \"\"\"\n\n        # Step 0a: Recall Golden Rules\n        golden_rules = self.memory.get_golden_rules()\n        context_str = \"\\n\".join(golden_rules) if golden_rules else \"No prior rules.\"\n\n        # Step 0b: Select Architect Model\n        architect_model = await self._select_architect_model()\n        print(f\"[Orchestrator] Selected Architect: {architect_model}\")\n\n        # Step 1: Architect Analysis & Decomposition\n        print(f\"[Orchestrator] Analyzing task: {task_prompt[:50]}...\")\n        decomposition_prompt = f\"\"\"\n        Analyze the following coding task.\n        Context/Golden Rules from Memory:\n        {context_str}\n\n        If it is simple, return a JSON with a single step.\n        If it is complex, break it down into independent subtasks that can be executed by specialized SLMs (e.g. Code Gen, Docs, Tests).\n\n        Task: {task_prompt}\n\n        Return JSON format:\n        {{\n            \"complexity\": \"simple|complex\",\n            \"subtasks\": [\n                {{\"id\": \"1\", \"role\": \"coder\", \"prompt\": \"...\"}},\n                {{\"id\": \"2\", \"role\": \"tester\", \"prompt\": \"...\"}}\n            ]\n        }}\n        \"\"\"\n\n        # Call Hive Architect (Cloud/Z.ai)\n        response = completion(\n            model=architect_model,\n            messages=[{\"role\": \"user\", \"content\": decomposition_prompt}],\n            response_format={\"type\": \"json_object\"}\n        )\n\n        # If we used a quota-managed model, record usage\n        if architect_model == \"hive-architect-zai\":\n            await self.zai_quota.record_usage()\n        elif architect_model == \"hive-architect-kimi\":\n            await self.kimi_quota.record_usage()\n\n        plan = json.loads(response.choices[0].message.content)\n\n        if plan['complexity'] == 'simple':\n            # Execute directly on Worker\n            return await self._execute_subtask(plan['subtasks'][0], model=\"hive-worker\")\n\n        # Step 2: Parallel Delegation to SLMs\n        print(f\"[Orchestrator] Delegating {len(plan['subtasks'])} subtasks to Exo Cluster...\")\n        results = await asyncio.gather(\n            *[self._execute_subtask(task, model=\"hive-slm\") for task in plan['subtasks']]\n        )\n\n        # Step 3: Synthesis\n        final_summary = {\n            \"task\": task_prompt,\n            \"plan\": plan,\n            \"results\": results\n        }\n\n        # Publish completion event\n        await self.messenger.publish(\"agent.events\", {\"type\": \"TOPIC_COMPLETE\", \"payload\": final_summary})\n        return final_summary\n\n    async def _execute_subtask(self, subtask: Dict, model: str) -> Dict:\n        \"\"\"Executes a single subtask on the specified model tier.\"\"\"\n        try:\n            print(f\"[Orchestrator] Executing Subtask {subtask['id']} on {model}\")\n            response = completion(\n                model=model,\n                messages=[{\"role\": \"user\", \"content\": subtask['prompt']}]\n            )\n            return {\n                \"id\": subtask['id'],\n                \"status\": \"success\",\n                \"output\": response.choices[0].message.content\n            }\n        except Exception as e:\n            return {\n                \"id\": subtask['id'],\n                \"status\": \"error\",\n                \"error\": str(e)\n            }\n\n```"
+    }
+  ],
+  "edges": [
+    {
+      "id": "8c91352a-20ca-4305-ae62-0061145db0ef",
+      "fromNode": "3102a21a-8dcc-4c89-b149-5eb94b950895",
+      "fromSide": "bottom",
+      "toNode": "1b43cf12-a7e2-49f7-b665-f13234a72149",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "style": "solid",
+      "shape": "curved"
+    }
+  ]
+}

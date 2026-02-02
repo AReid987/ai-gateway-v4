@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Omni-Flow Tactical Terminal - Emergency Stop</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f20d0d",
+              "background-light": "#f8f5f5",
+              "background-dark": "#221010",
+              "surface-dark": "#1a0d0d",
+              "modal-bg": "#0f0505"
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            animation: {
+                'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar for terminal look */
+        .scrollbar-custom::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scrollbar-custom::-webkit-scrollbar-track {
+            background: #1a0d0d; 
+        }
+        .scrollbar-custom::-webkit-scrollbar-thumb {
+            background: #543b3b; 
+            border-radius: 3px;
+        }
+        
+        /* CRT Scanline Effect */
+        .scanline {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.1) 50%,
+                rgba(0,0,0,0.1)
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden h-screen w-full relative select-none">
+<!-- Background Layer (Frozen State) -->
+<!-- This layer mimics the previous state of the dashboard, now dimmed and blurred -->
+<div class="absolute inset-0 z-0 flex flex-col opacity-30 blur-[3px] pointer-events-none overflow-hidden transition-all duration-500">
+<!-- Header (Inactive) -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#392828] px-6 py-4 bg-[#181111]">
+<div class="flex items-center gap-4 text-white opacity-60">
+<div class="size-6">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Omni-Flow Tactical Terminal</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6">
+<div class="flex gap-2 opacity-60">
+<div class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#392828] text-gray-400">
+<span class="material-symbols-outlined">wifi</span>
+</div>
+<div class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#392828] text-gray-400">
+<span class="material-symbols-outlined">battery_full</span>
+</div>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border border-[#392828] grayscale" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA3eJGqK5Mr_4uNkYh2oTQirjVtUSULgRwRZV_vpWH09K1qV4NJPYWe8C0Y1RVf8DGXmUI5VMTyraSCTW0GC0b_-IdcWGc9CC4TaC2qRyVycl5EMIhHZ0JLDQTflw_wlDnKpRYgbUJpTJrglZkrkJGYi6az7-83LDYXBOIZ7l9m7x0YI96IB7KKv5eRBAL2bbFn-hDtRguygn_vUc1CPLAUecfmBoMe7YbkvsV21OWfjnWG4Qx-CAjJP53ZO7Y_ftPCr-_emD2852s");'></div>
+</div>
+</header>
+<!-- Dashboard Grid (Frozen) -->
+<div class="flex-1 p-8 grid grid-cols-1 md:grid-cols-4 gap-6 content-start opacity-70">
+<!-- Stat Cards -->
+<div class="flex flex-col gap-2 rounded-lg p-6 border border-[#543b3b] bg-surface-dark">
+<p class="text-gray-400 text-sm font-medium">Active Agents</p>
+<p class="text-white text-3xl font-bold">12</p>
+<p class="text-[#fa3838] text-xs font-bold uppercase tracking-widest mt-1">FROZEN</p>
+</div>
+<div class="flex flex-col gap-2 rounded-lg p-6 border border-[#543b3b] bg-surface-dark">
+<p class="text-gray-400 text-sm font-medium">Memory Usage</p>
+<p class="text-white text-3xl font-bold">64GB</p>
+<p class="text-[#ba9c9c] text-xs font-bold uppercase tracking-widest mt-1">LOCKED</p>
+</div>
+<div class="flex flex-col gap-2 rounded-lg p-6 border border-[#543b3b] bg-surface-dark">
+<p class="text-gray-400 text-sm font-medium">API Latency</p>
+<p class="text-white text-3xl font-bold">-- ms</p>
+<p class="text-[#ba9c9c] text-xs font-bold uppercase tracking-widest mt-1">NO SIGNAL</p>
+</div>
+<div class="flex flex-col gap-2 rounded-lg p-6 border border-[#543b3b] bg-surface-dark">
+<p class="text-gray-400 text-sm font-medium">Uptime</p>
+<p class="text-white text-3xl font-bold">42:10:01</p>
+<p class="text-[#fa3838] text-xs font-bold uppercase tracking-widest mt-1">HALTED</p>
+</div>
+<!-- Visualization Area (Frozen) -->
+<div class="col-span-1 md:col-span-3 row-span-2 rounded-lg border border-[#543b3b] bg-surface-dark relative overflow-hidden h-[400px]">
+<!-- Static background image representing map/data -->
+<div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&amp;w=2072&amp;auto=format&amp;fit=crop')] bg-cover bg-center opacity-10 grayscale" data-alt="Abstract network connection map"></div>
+<!-- Large status text watermark -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="border-4 border-[#543b3b] p-8 rotate-[-12deg] opacity-40">
+<span class="text-[#543b3b] font-bold text-6xl md:text-8xl tracking-widest uppercase">Stopped</span>
+</div>
+</div>
+</div>
+<!-- Terminal Log (Frozen) -->
+<div class="hidden md:flex col-span-1 row-span-2 rounded-lg border border-[#543b3b] bg-surface-dark p-4 font-mono text-xs text-gray-600 flex-col justify-end">
+<p>&gt; agent_01 heartbeat... ok</p>
+<p>&gt; agent_02 heartbeat... ok</p>
+<p>&gt; vector_db sync... 98%</p>
+<p>&gt; incoming_stream... active</p>
+<p class="text-primary mt-2">&gt; INTERRUPT SIGNAL RECEIVED</p>
+<p class="text-primary">&gt; SYSTEM HALT INITIATED...</p>
+</div>
+</div>
+</div>
+<!-- Screen Effects Layer (Vignette, Red Tint, Scanlines) -->
+<div class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-b from-black/20 via-transparent to-black/70 scanline"></div>
+<div class="absolute inset-0 z-10 pointer-events-none bg-primary/5 mix-blend-overlay"></div>
+<div class="absolute inset-0 z-10 pointer-events-none bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-transparent via-transparent to-black/80"></div>
+<!-- Main Modal Layer -->
+<div class="relative z-20 flex flex-col h-full w-full items-center justify-center p-4 md:p-8">
+<!-- Emergency Box -->
+<div class="w-full max-w-2xl bg-modal-bg border-2 border-primary shadow-[0_0_80px_-20px_rgba(242,13,13,0.6)] rounded-lg overflow-hidden flex flex-col relative animate-in fade-in zoom-in duration-300">
+<!-- Alert Banner Top -->
+<div class="bg-primary/20 border-b border-primary/40 h-10 flex justify-between items-center px-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm animate-pulse">warning</span>
+<p class="text-primary text-xs font-bold tracking-[0.15em] font-mono">CRITICAL INTERRUPTION</p>
+</div>
+<div class="flex gap-1">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse delay-75"></div>
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse delay-150"></div>
+</div>
+</div>
+<!-- Content Body -->
+<div class="p-6 md:p-10 flex flex-col gap-8">
+<!-- Hero Section -->
+<div class="flex flex-col items-center text-center gap-2">
+<div class="mb-2 text-primary drop-shadow-[0_0_10px_rgba(242,13,13,0.5)]">
+<span class="material-symbols-outlined text-6xl">dangerous</span>
+</div>
+<h1 class="text-5xl md:text-6xl font-bold text-white tracking-tighter uppercase drop-shadow-md">Swarm Killed</h1>
+<p class="text-base md:text-lg text-[#ba9c9c] max-w-md mt-2 font-body leading-relaxed">
+                        Emergency stop triggered via <kbd class="bg-[#392828] px-1 py-0.5 rounded text-white font-mono text-sm border border-[#543b3b]">Ctrl+C</kbd>. 
+                        All active agent processes have been sent <span class="text-primary font-mono">SIGKILL</span>.
+                    </p>
+</div>
+<!-- Process Diagnostics Table -->
+<div class="rounded-lg border border-[#392828] bg-[#0a0505]">
+<div class="px-4 py-2 bg-[#1a0d0d] border-b border-[#392828] flex justify-between items-center">
+<span class="text-[10px] font-mono text-gray-400 uppercase tracking-wider">Last Known State</span>
+<span class="text-[10px] font-mono text-primary animate-pulse">● LIVE</span>
+</div>
+<div class="max-h-[140px] overflow-y-auto scrollbar-custom p-3 font-mono text-sm flex flex-col gap-1.5">
+<div class="grid grid-cols-[100px_1fr_auto] gap-2 items-center text-[#ba9c9c] border-b border-white/5 pb-1">
+<span class="text-xs opacity-50">14:02:45.021</span>
+<span>Orchestrator_Main</span>
+<span class="text-primary font-bold text-xs bg-primary/10 px-1 rounded">KILLED</span>
+</div>
+<div class="grid grid-cols-[100px_1fr_auto] gap-2 items-center text-[#ba9c9c] border-b border-white/5 pb-1">
+<span class="text-xs opacity-50">14:02:45.084</span>
+<span>VectorDB_Shard_01</span>
+<span class="text-orange-500 font-bold text-xs bg-orange-500/10 px-1 rounded">SEVERED</span>
+</div>
+<div class="grid grid-cols-[100px_1fr_auto] gap-2 items-center text-[#ba9c9c] border-b border-white/5 pb-1">
+<span class="text-xs opacity-50">14:02:45.112</span>
+<span>Agent_Crawler_X</span>
+<span class="text-primary font-bold text-xs bg-primary/10 px-1 rounded">TERMINATED</span>
+</div>
+<div class="grid grid-cols-[100px_1fr_auto] gap-2 items-center text-[#ba9c9c] border-b border-white/5 pb-1">
+<span class="text-xs opacity-50">14:02:45.150</span>
+<span>Memory_Stream</span>
+<span class="text-yellow-500 font-bold text-xs bg-yellow-500/10 px-1 rounded">FLUSH_FAIL</span>
+</div>
+<div class="grid grid-cols-[100px_1fr_auto] gap-2 items-center text-gray-600 opacity-60">
+<span class="text-xs opacity-50">14:02:44.900</span>
+<span>Health_Check</span>
+<span class="text-xs">OK</span>
+</div>
+</div>
+</div>
+<!-- Primary Actions -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Destructive Action -->
+<button class="group relative flex flex-col items-start justify-between h-24 p-5 rounded-lg bg-primary hover:bg-[#ff1f1f] text-white transition-all duration-200 border border-transparent shadow-[0_0_20px_rgba(242,13,13,0.3)] hover:shadow-[0_0_30px_rgba(242,13,13,0.5)]">
+<div class="flex w-full justify-between items-start">
+<span class="material-symbols-outlined text-3xl">delete_forever</span>
+<span class="font-mono text-xs bg-black/20 px-2 py-0.5 rounded border border-white/20 group-hover:bg-black/30">KEY: 1</span>
+</div>
+<div>
+<span class="block text-lg font-bold uppercase tracking-tight leading-none">Nuked</span>
+<span class="text-xs font-medium opacity-90">Delete worktrees &amp; logs</span>
+</div>
+</button>
+<!-- Safe Action -->
+<button class="group relative flex flex-col items-start justify-between h-24 p-5 rounded-lg bg-transparent border-2 border-[#543b3b] hover:border-gray-400 hover:bg-[#1a0d0d] text-gray-300 hover:text-white transition-all duration-200">
+<div class="flex w-full justify-between items-start">
+<span class="material-symbols-outlined text-3xl text-gray-400 group-hover:text-white">science</span>
+<span class="font-mono text-xs bg-[#2a1a1a] px-2 py-0.5 rounded border border-[#543b3b] text-gray-400 group-hover:text-white">KEY: 2</span>
+</div>
+<div>
+<span class="block text-lg font-bold uppercase tracking-tight leading-none">Triage</span>
+<span class="text-xs font-medium opacity-60 group-hover:opacity-100">Keep for inspection</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Footer -->
+<div class="bg-[#0f0505] p-3 flex justify-between items-center border-t border-[#392828] text-[10px] text-[#543b3b] font-mono uppercase tracking-widest">
+<span>Omni-Flow v2.4.0</span>
+<span>System Halted</span>
+<span>Awaiting Input_</span>
+</div>
+</div>
+</div>
+</body></html>

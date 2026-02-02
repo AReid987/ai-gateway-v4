@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Perception Debugger</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Fira+Code:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                        "surface-dark": "#0e1115",
+                        "border-dark": "#293038",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "mono": ["Fira Code", "monospace"],
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for technical look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111921;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #293038;
+            border-radius: 2px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3c4753;
+        }
+        
+        /* Grid background pattern */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(25, 127, 230, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(25, 127, 230, 0.05) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-display overflow-hidden h-screen flex flex-col selection:bg-primary/30">
+<!-- Top Navigation -->
+<header class="flex-none flex items-center justify-between whitespace-nowrap border-b border-solid border-border-dark px-6 py-3 bg-[#111418] z-20">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 flex items-center justify-center bg-primary/20 rounded text-primary">
+<span class="material-symbols-outlined text-xl">psychology</span>
+</div>
+<div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight">Omni-Flow AI</h2>
+<p class="text-xs text-slate-400 font-mono tracking-wide">PERCEPTION DEBUGGER v2.1</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<!-- Stats in Header -->
+<div class="hidden md:flex gap-6 mr-4 border-r border-border-dark pr-6">
+<div class="flex flex-col items-end">
+<span class="text-[10px] uppercase text-slate-500 font-bold tracking-wider">Status</span>
+<div class="flex items-center gap-1.5">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="text-xs font-bold text-primary tracking-wide">PROCESSING</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] uppercase text-slate-500 font-bold tracking-wider">Tokens</span>
+<span class="text-xs font-mono font-medium text-white">1,402 <span class="text-slate-600">/</span> 8k</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] uppercase text-slate-500 font-bold tracking-wider">Latency</span>
+<span class="text-xs font-mono font-medium text-emerald-400">42ms</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded h-8 px-3 bg-[#293038] hover:bg-[#3c4753] text-white text-xs font-bold transition-colors border border-transparent hover:border-slate-500">
+<span class="truncate">Session #AF-902</span>
+</button>
+<button class="flex items-center justify-center rounded h-8 w-8 bg-[#293038] hover:bg-[#3c4753] text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar: Pruned DOM View -->
+<aside class="w-80 flex-none border-r border-border-dark bg-surface-dark flex flex-col z-10">
+<div class="flex items-center justify-between px-4 py-3 border-b border-border-dark bg-[#161b22]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm">account_tree</span>
+<span class="text-xs font-bold uppercase tracking-wider text-slate-300">Pruned DOM View</span>
+</div>
+<span class="text-[10px] bg-primary/20 text-primary px-1.5 py-0.5 rounded border border-primary/30">Live</span>
+</div>
+<div class="flex-1 overflow-y-auto p-4 font-mono text-xs">
+<!-- Info Banner -->
+<div class="mb-4 p-3 rounded bg-blue-900/10 border border-blue-500/20 text-blue-200/80">
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-sm">info</span>
+<p class="leading-tight">Layout noise removed. Showing <strong>12</strong> interactive nodes.</p>
+</div>
+</div>
+<!-- Tree Structure -->
+<div class="flex flex-col gap-1 text-slate-400">
+<!-- Root -->
+<div class="flex items-center gap-1 hover:bg-[#293038] p-1 rounded cursor-pointer group">
+<span class="material-symbols-outlined text-base">expand_more</span>
+<span class="text-purple-400">html</span>
+<span class="text-slate-600">&lt;</span><span class="text-yellow-600">body</span><span class="text-slate-600">&gt;</span>
+</div>
+<!-- Level 1 -->
+<div class="pl-4 border-l border-dashed border-slate-700 ml-2.5">
+<div class="flex items-center gap-1 hover:bg-[#293038] p-1 rounded cursor-pointer">
+<span class="material-symbols-outlined text-base">expand_more</span>
+<span class="text-purple-400">div</span>
+<span class="text-slate-500">#app-root</span>
+</div>
+<!-- Level 2 -->
+<div class="pl-4 border-l border-dashed border-slate-700 ml-2.5 flex flex-col gap-1">
+<div class="flex items-center gap-1 hover:bg-[#293038] p-1 rounded cursor-pointer opacity-50">
+<span class="material-symbols-outlined text-base">chevron_right</span>
+<span class="text-purple-400">header</span>
+<span class="text-slate-600 text-[10px] italic">// Navigation hidden</span>
+</div>
+<div class="flex items-center gap-1 hover:bg-[#293038] p-1 rounded cursor-pointer">
+<span class="material-symbols-outlined text-base">expand_more</span>
+<span class="text-purple-400">main</span>
+<span class="text-slate-500">.checkout-container</span>
+</div>
+<!-- Level 3 -->
+<div class="pl-4 border-l border-dashed border-slate-700 ml-2.5 flex flex-col gap-1">
+<div class="flex items-center gap-1 hover:bg-[#293038] p-1 rounded cursor-pointer">
+<span class="material-symbols-outlined text-base">expand_more</span>
+<span class="text-purple-400">form</span>
+<span class="text-slate-500">#payment-form</span>
+</div>
+<!-- Interactive Elements (Highlighted) -->
+<div class="pl-4 border-l border-dashed border-slate-700 ml-2.5 flex flex-col gap-1">
+<div class="flex items-center gap-2 bg-primary/10 border border-primary/30 p-1.5 rounded cursor-pointer text-white">
+<span class="material-symbols-outlined text-sm text-primary">text_fields</span>
+<span class="text-primary font-bold">input</span>
+<span class="text-slate-300">#email</span>
+<span class="ml-auto text-[9px] bg-slate-800 px-1 rounded text-slate-400">focus</span>
+</div>
+<div class="flex items-center gap-2 hover:bg-[#293038] border border-transparent p-1.5 rounded cursor-pointer group">
+<span class="material-symbols-outlined text-sm text-slate-500 group-hover:text-primary">credit_card</span>
+<span class="text-purple-400">input</span>
+<span class="text-slate-300">#cc-number</span>
+</div>
+<div class="flex items-center gap-2 hover:bg-[#293038] border border-transparent p-1.5 rounded cursor-pointer group">
+<span class="material-symbols-outlined text-sm text-slate-500 group-hover:text-primary">calendar_month</span>
+<span class="text-purple-400">input</span>
+<span class="text-slate-300">#cc-expiry</span>
+</div>
+<div class="flex items-center gap-2 hover:bg-[#293038] border border-transparent p-1.5 rounded cursor-pointer group">
+<span class="material-symbols-outlined text-sm text-slate-500 group-hover:text-primary">smart_button</span>
+<span class="text-emerald-400">button</span>
+<span class="text-slate-300">#submit-order</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-border-dark bg-[#111418]">
+<div class="flex justify-between items-center">
+<span class="text-[10px] text-slate-500 uppercase font-bold">Filters</span>
+<button class="text-xs text-primary hover:text-white transition-colors">Reset</button>
+</div>
+<div class="mt-2 flex gap-2">
+<span class="px-2 py-1 bg-primary/20 text-primary text-[10px] font-bold rounded border border-primary/30">Interactive Only</span>
+<span class="px-2 py-1 bg-[#293038] text-slate-400 text-[10px] font-bold rounded">Visible Only</span>
+</div>
+</div>
+</aside>
+<!-- Center: Code Perception + Console -->
+<main class="flex-1 flex flex-col min-w-0 bg-grid-pattern relative">
+<!-- Floating label for current view -->
+<div class="absolute top-0 right-0 p-4 pointer-events-none z-10">
+<div class="bg-black/60 backdrop-blur border border-white/10 px-3 py-1.5 rounded text-xs text-slate-300 font-mono">
+                    SRC/CONTROLLERS/ORDER_PROCESSOR.TS
+                 </div>
+</div>
+<!-- Code Editor Area -->
+<div class="flex-1 overflow-hidden relative flex flex-col font-mono text-sm">
+<!-- Editor Gutter/Content Container -->
+<div class="flex flex-1 overflow-y-auto">
+<!-- Line Numbers -->
+<div class="w-12 flex-none bg-[#111418] border-r border-border-dark flex flex-col text-right py-4 pr-3 text-slate-600 select-none">
+<!-- Blurred Numbers -->
+<div class="opacity-30 blur-[1px]">38<br/>39<br/>40<br/>41<br/>42<br/>43<br/>44</div>
+<!-- Clear Numbers -->
+<div class="text-primary font-bold my-1">45<br/>46<br/>47<br/>48<br/>49<br/>50<br/>51<br/>52<br/>53<br/>54<br/>55<br/>56<br/>57</div>
+<!-- Blurred Numbers -->
+<div class="opacity-30 blur-[1px]">58<br/>59<br/>60<br/>61<br/>62</div>
+</div>
+<!-- Code Content -->
+<div class="flex-1 bg-[#0e1115] relative">
+<!-- Top Blur Zone (Context Window Start) -->
+<div class="px-4 pt-4 pb-1 opacity-30 blur-[1.5px] select-none text-slate-400 grayscale transition-all duration-500">
+<pre>import { Request, Response } from 'express';
+import { PaymentGateway } from '../services/payment';
+import { Logger } from '../utils/logger';
+
+// Initialize core services for order processing
+const paymentSvc = new PaymentGateway(process.env.STRIPE_KEY);
+const logger = new Logger('OrderProcessor');
+
+/**
+ * Validates the cart items before processing
+ */
+function validateCart(cart: CartItem[]): boolean {
+    return cart.every(item =&gt; item.quantity &gt; 0 &amp;&amp; item.price &gt;= 0);
+}</pre>
+</div>
+<!-- Focal Window (Active Agent Perception) -->
+<div class="relative group">
+<!-- Focus Indicator Line -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary shadow-[0_0_15px_rgba(25,127,230,0.5)]"></div>
+<!-- Label Badge -->
+<div class="absolute right-4 top-2 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-lg uppercase tracking-wide opacity-80 z-10">
+                                Active Context Window
+                            </div>
+<div class="bg-primary/5 px-4 py-2 text-slate-200 border-y border-primary/20">
+<pre><span class="text-purple-400">export</span> <span class="text-purple-400">class</span> <span class="text-yellow-400">OrderController</span> {
+
+    <span class="text-slate-500">/**
+     * Main entry point for payment processing
+     * @route POST /api/v1/checkout
+     */</span>
+    <span class="text-purple-400">public</span> <span class="text-blue-400">async</span> <span class="text-yellow-400">processPayment</span>(req: <span class="text-emerald-400">Request</span>, res: <span class="text-emerald-400">Response</span>) {
+        <span class="text-purple-400">try</span> {
+            <span class="text-purple-400">const</span> { email, paymentMethod, cart } = req.body;
+
+            <span class="text-slate-500">// Step 1: Input Validation</span>
+            <span class="text-purple-400">if</span> (!this.<span class="text-blue-400">validateEmail</span>(email)) {
+                <span class="text-purple-400">throw</span> <span class="text-purple-400">new</span> <span class="text-emerald-400">ValidationError</span>(<span class="text-orange-400">'Invalid email format'</span>);
+            }
+
+            <span class="text-slate-500">// Step 2: Authorize hold on card</span>
+            <span class="text-purple-400">const</span> authResult = <span class="text-purple-400">await</span> paymentSvc.<span class="text-blue-400">authorize</span>({
+                amount: this.<span class="text-blue-400">calculateTotal</span>(cart),
+                currency: <span class="text-orange-400">'USD'</span>,
+                source: paymentMethod.id
+            });
+
+            <span class="text-purple-400">if</span> (authResult.status !== <span class="text-orange-400">'succeeded'</span>) {
+                logger.<span class="text-blue-400">warn</span>(<span class="text-orange-400">`Auth failed for user ${email}`</span>);
+                <span class="text-purple-400">return</span> res.<span class="text-blue-400">status</span>(400).<span class="text-blue-400">json</span>({ error: <span class="text-orange-400">'Payment authorization failed'</span> });
+            }
+
+            <span class="text-purple-400">return</span> res.<span class="text-blue-400">status</span>(200).<span class="text-blue-400">json</span>({ orderId: authResult.id });
+
+        } <span class="text-purple-400">catch</span> (error) {
+            <span class="text-purple-400">this</span>.<span class="text-blue-400">handleError</span>(error, res);
+        }
+    }
+}</pre>
+</div>
+</div>
+<!-- Bottom Blur Zone (Context Window End) -->
+<div class="px-4 pt-1 pb-4 opacity-30 blur-[1.5px] select-none text-slate-400 grayscale">
+<pre>    private handleError(error: Error, res: Response) {
+        logger.error(error.message, { stack: error.stack });
+        return res.status(500).json({ 
+            error: 'Internal Server Error',
+            requestId: res.locals.requestId 
+        });
+    }
+
+    private validateEmail(email: string): boolean {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+}</pre>
+</div>
+</div>
+</div>
+</div>
+<!-- Signal Console (Bottom Pane) -->
+<div class="h-1/3 flex-none border-t border-border-dark bg-[#0b0d10] flex flex-col shadow-[0_-5px_20px_rgba(0,0,0,0.3)] z-20">
+<div class="flex items-center justify-between px-4 py-2 bg-[#161b22] border-b border-border-dark">
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">terminal</span>
+                            Signal Console
+                        </span>
+<span class="h-3 w-[1px] bg-slate-600"></span>
+<span class="text-[10px] text-red-400 font-mono">1 Error Detected</span>
+</div>
+<div class="flex gap-2">
+<button class="text-slate-500 hover:text-white"><span class="material-symbols-outlined text-sm">delete</span></button>
+<button class="text-slate-500 hover:text-white"><span class="material-symbols-outlined text-sm">open_in_full</span></button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 font-mono text-xs text-slate-300">
+<div class="flex gap-3 mb-2 opacity-50">
+<span class="text-slate-500">[14:02:11]</span>
+<span class="text-emerald-500">INFO</span>
+<span>Analyzing DOM structure for interactive elements...</span>
+</div>
+<div class="flex gap-3 mb-2 opacity-50">
+<span class="text-slate-500">[14:02:12]</span>
+<span class="text-emerald-500">INFO</span>
+<span>Context window shifted to lines 45-120.</span>
+</div>
+<!-- Standardized Error Block -->
+<div class="relative group mt-4">
+<div class="absolute -left-4 top-0 bottom-0 w-1 bg-red-500/50"></div>
+<div class="bg-red-500/5 border border-red-500/20 p-3 rounded">
+<div class="flex gap-3 mb-2">
+<span class="text-slate-500">[14:02:15]</span>
+<span class="text-red-500 font-bold bg-red-500/10 px-1 rounded">ERROR</span>
+<span class="text-red-200">Runtime exception caught during perception phase</span>
+</div>
+<pre class="whitespace-pre-wrap"><span class="text-slate-500">&lt;</span><span class="text-red-400">error</span> <span class="text-purple-400">source</span>=<span class="text-orange-400">"agent_runtime"</span> <span class="text-purple-400">severity</span>=<span class="text-orange-400">"high"</span><span class="text-slate-500">&gt;</span>
+  <span class="text-slate-500">&lt;</span><span class="text-red-400">message</span><span class="text-slate-500">&gt;</span>Input element #email-field not found in current viewport<span class="text-slate-500">&lt;/</span><span class="text-red-400">message</span><span class="text-slate-500">&gt;</span>
+  <span class="text-slate-500">&lt;</span><span class="text-red-400">context</span><span class="text-slate-500">&gt;</span>
+    <span class="text-slate-500">&lt;</span><span class="text-red-400">expected</span><span class="text-slate-500">&gt;</span>Visible HTMLInputElement<span class="text-slate-500">&lt;/</span><span class="text-red-400">expected</span><span class="text-slate-500">&gt;</span>
+    <span class="text-slate-500">&lt;</span><span class="text-red-400">received</span><span class="text-slate-500">&gt;</span>null (Node pruned due to overflow)<span class="text-slate-500">&lt;/</span><span class="text-red-400">received</span><span class="text-slate-500">&gt;</span>
+  <span class="text-slate-500">&lt;/</span><span class="text-red-400">context</span><span class="text-slate-500">&gt;</span>
+  <span class="text-slate-500">&lt;</span><span class="text-red-400">suggestion</span><span class="text-slate-500">&gt;</span>Scroll viewport Y+200px or expand context window<span class="text-slate-500">&lt;/</span><span class="text-red-400">suggestion</span><span class="text-slate-500">&gt;</span>
+<span class="text-slate-500">&lt;/</span><span class="text-red-400">error</span><span class="text-slate-500">&gt;</span></pre>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-2 text-primary animate-pulse">
+<span class="material-symbols-outlined text-sm">terminal</span>
+<span class="h-4 w-2 bg-primary"></span>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

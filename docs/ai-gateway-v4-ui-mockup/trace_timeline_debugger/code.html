@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trace Timeline Debugger - Omni-Flow</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#197fe6",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111418", 
+                        "surface-dark": "#1e2329",
+                        "surface-darker": "#161b21",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "sm": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for data-dense areas */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111418;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #293038;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a4550;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Sidebar Navigation -->
+<div class="w-64 flex-shrink-0 flex flex-col border-r border-[#293038] bg-background-dark h-full">
+<div class="p-4 flex flex-col gap-8">
+<div class="flex flex-col">
+<h1 class="text-white text-xl font-bold leading-normal tracking-tight">Omni-Flow</h1>
+<p class="text-[#9dabb8] text-xs font-normal leading-normal tracking-wide uppercase">Observability</p>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[#293038] cursor-pointer transition-colors text-[#9dabb8] hover:text-white">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 border border-primary/10 cursor-pointer text-white">
+<span class="material-symbols-outlined text-[20px] text-primary">toc</span>
+<p class="text-sm font-medium">Traces</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[#293038] cursor-pointer transition-colors text-[#9dabb8] hover:text-white">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+<p class="text-sm font-medium">Agents</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[#293038] cursor-pointer transition-colors text-[#9dabb8] hover:text-white">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</div>
+</div>
+</div>
+<!-- Latency Heatmap Widget (Sidebar) -->
+<div class="mt-auto p-4 border-t border-[#293038]">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-white text-sm font-bold">Latency Heatmap</h3>
+<span class="text-xs text-[#9dabb8]">Last 1h</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between text-xs">
+<span class="text-[#9dabb8]">Agent-A</span>
+<div class="w-24 h-2 bg-[#293038] rounded-full overflow-hidden">
+<div class="h-full bg-red-500 w-[80%]"></div>
+</div>
+<span class="text-red-400 font-mono">412ms</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-[#9dabb8]">Gemini Pro</span>
+<div class="w-24 h-2 bg-[#293038] rounded-full overflow-hidden">
+<div class="h-full bg-yellow-500 w-[45%]"></div>
+</div>
+<span class="text-yellow-400 font-mono">180ms</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-[#9dabb8]">Orchestrator</span>
+<div class="w-24 h-2 bg-[#293038] rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[15%]"></div>
+</div>
+<span class="text-primary font-mono">45ms</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-w-0 bg-background-dark">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between h-16 border-b border-[#293038] px-6 bg-background-dark z-10">
+<div class="flex items-center gap-4">
+<div class="flex flex-wrap gap-2 items-center">
+<a class="text-[#9dabb8] hover:text-white text-sm font-medium transition-colors" href="#">Home</a>
+<span class="text-[#55606d] text-sm">/</span>
+<a class="text-[#9dabb8] hover:text-white text-sm font-medium transition-colors" href="#">Observability</a>
+<span class="text-[#55606d] text-sm">/</span>
+<span class="text-white text-sm font-medium">Session #1284</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-[#9dabb8]">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="bg-[#293038] border-none text-white text-sm rounded-lg py-2 pl-10 pr-4 w-64 focus:ring-1 focus:ring-primary placeholder-[#55606d]" placeholder="Search traces..." type="text"/>
+</div>
+<div class="w-px h-6 bg-[#293038]"></div>
+<button class="text-[#9dabb8] hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center text-xs font-bold text-white border border-[#293038]">
+                        JD
+                    </div>
+</div>
+</header>
+<!-- Workspace -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Panel: Session List -->
+<div class="w-80 flex-shrink-0 border-r border-[#293038] flex flex-col bg-surface-darker">
+<div class="p-4 border-b border-[#293038]">
+<h2 class="text-white text-sm font-bold mb-3">Recent Sessions</h2>
+<div class="flex gap-2 mb-2">
+<button class="flex-1 bg-[#293038] hover:bg-[#3a4550] text-xs text-white py-1.5 px-3 rounded flex items-center justify-center gap-1 transition-colors">
+<span>Filter</span>
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+</button>
+<button class="flex-1 bg-[#293038] hover:bg-[#3a4550] text-xs text-white py-1.5 px-3 rounded flex items-center justify-center gap-1 transition-colors">
+<span>Sort</span>
+<span class="material-symbols-outlined text-[16px]">sort</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto">
+<!-- Session Item (Active) -->
+<div class="p-4 border-b border-[#293038] bg-[#293038]/50 border-l-2 border-l-primary cursor-pointer hover:bg-[#293038] transition-colors group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-white text-sm font-semibold">#1284</span>
+<span class="text-xs text-[#9dabb8]">10:42:15 AM</span>
+</div>
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-green-400 text-xs font-medium">Completed</span>
+</div>
+<span class="text-[#9dabb8] text-xs font-mono">1.2s</span>
+</div>
+<div class="text-[#9dabb8] text-xs truncate group-hover:text-white transition-colors">
+                                "Summarize the Q3 report..."
+                            </div>
+</div>
+<!-- Session Item -->
+<div class="p-4 border-b border-[#293038] cursor-pointer hover:bg-[#293038]/50 transition-colors group border-l-2 border-l-transparent">
+<div class="flex justify-between items-start mb-1">
+<span class="text-[#9dabb8] group-hover:text-white text-sm font-semibold">#1283</span>
+<span class="text-xs text-[#55606d] group-hover:text-[#9dabb8]">10:40:02 AM</span>
+</div>
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-red-500"></span>
+<span class="text-red-400 text-xs font-medium">Failed</span>
+</div>
+<span class="text-[#9dabb8] text-xs font-mono">12.5s</span>
+</div>
+<div class="text-[#55606d] text-xs truncate group-hover:text-[#9dabb8] transition-colors">
+                                "Debug python script error..."
+                            </div>
+</div>
+<!-- Session Item -->
+<div class="p-4 border-b border-[#293038] cursor-pointer hover:bg-[#293038]/50 transition-colors group border-l-2 border-l-transparent">
+<div class="flex justify-between items-start mb-1">
+<span class="text-[#9dabb8] group-hover:text-white text-sm font-semibold">#1282</span>
+<span class="text-xs text-[#55606d] group-hover:text-[#9dabb8]">10:38:11 AM</span>
+</div>
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-green-400 text-xs font-medium">Completed</span>
+</div>
+<span class="text-[#9dabb8] text-xs font-mono">0.8s</span>
+</div>
+<div class="text-[#55606d] text-xs truncate group-hover:text-[#9dabb8] transition-colors">
+                                "Generate SQL query for..."
+                            </div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Trace Detail & Gantt -->
+<div class="flex-1 flex flex-col min-w-0 bg-background-dark">
+<!-- Trace Header & Filters -->
+<div class="p-6 pb-2">
+<div class="flex flex-wrap justify-between gap-4 mb-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<h2 class="text-white text-2xl font-bold tracking-tight">Trace Timeline Debugger</h2>
+<span class="px-2 py-0.5 rounded bg-green-500/10 text-green-400 text-xs font-bold border border-green-500/20">SUCCESS</span>
+</div>
+<p class="text-[#9dabb8] text-sm">Detailed waterfall analysis for swarm session #1284. Focus: Latency &amp; Token Usage.</p>
+</div>
+<div class="flex gap-2 items-start">
+<button class="h-9 px-4 bg-[#293038] hover:bg-[#3a4550] text-white text-xs font-bold rounded flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                                    Export Trace
+                                </button>
+<button class="h-9 px-4 bg-primary hover:bg-primary/90 text-white text-xs font-bold rounded flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+                                    Replay Session
+                                </button>
+</div>
+</div>
+<!-- Filters/Chips -->
+<div class="flex flex-wrap gap-2 items-center pb-4 border-b border-[#293038]">
+<span class="text-[#55606d] text-xs font-bold uppercase tracking-wider mr-2">Filters:</span>
+<button class="flex h-7 items-center justify-center gap-x-2 rounded bg-[#293038] hover:bg-[#3a4550] pl-3 pr-2 transition-colors">
+<p class="text-white text-xs font-medium">Time Range: Last Hour</p>
+<span class="material-symbols-outlined text-[16px] text-[#9dabb8]">expand_more</span>
+</button>
+<button class="flex h-7 items-center justify-center gap-x-2 rounded bg-[#293038] hover:bg-[#3a4550] pl-3 pr-2 transition-colors">
+<p class="text-white text-xs font-medium">Agent ID: All</p>
+<span class="material-symbols-outlined text-[16px] text-[#9dabb8]">expand_more</span>
+</button>
+<button class="flex h-7 items-center justify-center gap-x-2 rounded bg-[#293038] hover:bg-[#3a4550] pl-3 pr-2 transition-colors">
+<p class="text-white text-xs font-medium">Model: Gemini Pro</p>
+<span class="material-symbols-outlined text-[16px] text-[#9dabb8]">expand_more</span>
+</button>
+<button class="flex h-7 items-center justify-center gap-x-2 rounded bg-[#293038] hover:bg-[#3a4550] pl-3 pr-2 transition-colors">
+<p class="text-white text-xs font-medium">Status: Failed</p>
+<span class="material-symbols-outlined text-[16px] text-[#9dabb8]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Gantt Chart Area -->
+<div class="flex-1 flex flex-col relative overflow-hidden">
+<!-- Timeline Ruler -->
+<div class="h-8 w-full border-b border-[#293038] flex items-end px-4 select-none bg-surface-darker">
+<div class="flex-1 flex justify-between text-[#55606d] text-[10px] font-mono pb-1">
+<span>0ms</span>
+<span>200ms</span>
+<span>400ms</span>
+<span>600ms</span>
+<span>800ms</span>
+<span>1.0s</span>
+<span>1.2s</span>
+</div>
+</div>
+<!-- Timeline Rows Container -->
+<div class="flex-1 overflow-y-auto overflow-x-hidden p-4 relative">
+<!-- Background Grid Lines -->
+<div class="absolute inset-0 pointer-events-none flex justify-between px-4 z-0 opacity-10">
+<div class="h-full w-px bg-white"></div>
+<div class="h-full w-px bg-white"></div>
+<div class="h-full w-px bg-white"></div>
+<div class="h-full w-px bg-white"></div>
+<div class="h-full w-px bg-white"></div>
+<div class="h-full w-px bg-white"></div>
+<div class="h-full w-px bg-white"></div>
+</div>
+<!-- Row 1: Orchestrator -->
+<div class="relative z-10 mb-2 group">
+<div class="flex items-center h-8 mb-1">
+<div class="w-48 flex-shrink-0 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-[#9dabb8]">hub</span>
+<span class="text-white text-xs font-medium">Orchestrator</span>
+</div>
+<div class="flex-1 h-8 relative">
+<!-- Bar -->
+<div class="absolute top-1 left-0 h-6 bg-primary/40 border border-primary/60 rounded flex items-center px-2 w-[15%]" title="Planning Phase">
+<span class="text-[10px] text-white font-mono truncate">Plan Formulation</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 2: Agent A (Research) -->
+<div class="relative z-10 mb-2 group">
+<div class="flex items-center h-8 mb-1">
+<div class="w-48 flex-shrink-0 flex items-center gap-2 pl-4 border-l border-[#293038]">
+<span class="material-symbols-outlined text-[16px] text-purple-400">psychology</span>
+<span class="text-white text-xs font-medium">Agent-A</span>
+</div>
+<div class="flex-1 h-8 relative">
+<!-- Connecting Line from Parent -->
+<div class="absolute -top-5 left-[7%] w-px h-8 border-l border-dashed border-[#55606d]"></div>
+<div class="absolute -top-5 left-[7%] w-[8%] h-px border-t border-dashed border-[#55606d]"></div>
+<!-- Bar -->
+<div class="absolute top-1 left-[15%] h-6 bg-purple-500/30 border border-purple-500/50 rounded flex items-center justify-between px-2 w-[55%] cursor-pointer hover:bg-purple-500/40 transition-colors shadow-sm">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="text-[10px] text-white font-mono truncate">Research Task</span>
+<span class="px-1.5 py-0.5 rounded-sm bg-black/30 text-[9px] text-purple-200 font-mono">Gemini Pro</span>
+</div>
+<span class="text-[9px] text-white/70 font-mono">450 tok</span>
+</div>
+<!-- Tooltip (Simulated Hover State) -->
+<div class="absolute top-8 left-[30%] z-50 w-80 bg-[#1e2329] border border-[#3a4550] rounded-lg shadow-xl p-3 hidden group-hover:block">
+<div class="flex justify-between items-center mb-2 pb-2 border-b border-[#293038]">
+<span class="text-xs font-bold text-white">Agent-A: Research</span>
+<span class="text-[10px] text-[#9dabb8] font-mono">200ms - 860ms</span>
+</div>
+<div class="mb-2">
+<p class="text-[10px] uppercase text-[#55606d] font-bold mb-1">Prompt</p>
+<p class="text-xs text-[#9dabb8] font-mono line-clamp-2">"Find recent quarterly reports for NVDA and summarize key risks..."</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-[#55606d] font-bold mb-1">Response</p>
+<p class="text-xs text-white font-mono line-clamp-2">"Based on Q3 2024 filings, primary risks involve supply chain constraints..."</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3: Agent B (Summarization) -->
+<div class="relative z-10 mb-2 group">
+<div class="flex items-center h-8 mb-1">
+<div class="w-48 flex-shrink-0 flex items-center gap-2 pl-4 border-l border-[#293038]">
+<span class="material-symbols-outlined text-[16px] text-cyan-400">edit_note</span>
+<span class="text-white text-xs font-medium">Agent-B</span>
+</div>
+<div class="flex-1 h-8 relative">
+<!-- Connecting Line -->
+<div class="absolute -top-5 left-[42%] w-px h-8 border-l border-dashed border-[#55606d]"></div>
+<div class="absolute -top-5 left-[42%] w-[28%] h-px border-t border-dashed border-[#55606d]"></div>
+<!-- Bar -->
+<div class="absolute top-1 left-[70%] h-6 bg-cyan-500/30 border border-cyan-500/50 rounded flex items-center justify-between px-2 w-[20%] cursor-pointer hover:bg-cyan-500/40 transition-colors">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="text-[10px] text-white font-mono truncate">Summarization</span>
+<span class="px-1.5 py-0.5 rounded-sm bg-black/30 text-[9px] text-cyan-200 font-mono">GPT-4</span>
+</div>
+<span class="text-[9px] text-white/70 font-mono">120 tok</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 4: Database Write -->
+<div class="relative z-10 mb-2 group">
+<div class="flex items-center h-8 mb-1">
+<div class="w-48 flex-shrink-0 flex items-center gap-2 pl-4 border-l border-[#293038]">
+<span class="material-symbols-outlined text-[16px] text-emerald-400">database</span>
+<span class="text-white text-xs font-medium">Vector DB</span>
+</div>
+<div class="flex-1 h-8 relative">
+<!-- Connecting Line -->
+<div class="absolute -top-5 left-[80%] w-px h-8 border-l border-dashed border-[#55606d]"></div>
+<div class="absolute -top-5 left-[80%] w-[10%] h-px border-t border-dashed border-[#55606d]"></div>
+<!-- Bar -->
+<div class="absolute top-1 left-[90%] h-6 bg-emerald-500/30 border border-emerald-500/50 rounded flex items-center justify-center px-2 w-[5%] cursor-pointer hover:bg-emerald-500/40 transition-colors">
+<span class="text-[10px] text-white font-mono truncate">Write</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Row View (Simulating an expanded span detail) -->
+<div class="mt-6 border border-[#293038] bg-[#161b21] rounded-lg overflow-hidden">
+<div class="bg-[#1e2329] px-4 py-2 border-b border-[#293038] flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-400 text-sm">psychology</span>
+<span class="text-xs font-bold text-white uppercase tracking-wider">Span Detail: Agent-A Research</span>
+</div>
+<div class="flex gap-2">
+<button class="text-[#9dabb8] hover:text-white"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+<button class="text-[#9dabb8] hover:text-white"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+</div>
+<div class="p-0 grid grid-cols-2 divide-x divide-[#293038]">
+<div class="p-4">
+<p class="text-[10px] uppercase text-[#55606d] font-bold mb-2">Input (JSON)</p>
+<pre class="text-xs text-[#9dabb8] font-mono overflow-x-auto">{
+  "task": "research_market",
+  "parameters": {
+    "target": "NVDA",
+    "focus": ["risks", "supply_chain"],
+    "limit": 5
+  },
+  "context_window": 128000
+}</pre>
+</div>
+<div class="p-4">
+<p class="text-[10px] uppercase text-[#55606d] font-bold mb-2">Metadata</p>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="text-[10px] text-[#55606d] block">Latency</span>
+<span class="text-sm text-white font-mono">660ms</span>
+</div>
+<div>
+<span class="text-[10px] text-[#55606d] block">Tokens (In/Out)</span>
+<span class="text-sm text-white font-mono">320 / 130</span>
+</div>
+<div>
+<span class="text-[10px] text-[#55606d] block">Cost</span>
+<span class="text-sm text-white font-mono">$0.0042</span>
+</div>
+<div>
+<span class="text-[10px] text-[#55606d] block">Finish Reason</span>
+<span class="text-sm text-green-400 font-mono">stop</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

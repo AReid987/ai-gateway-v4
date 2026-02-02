@@ -36,7 +36,7 @@ class UniversalModelClient:
     def __init__(self, default_model: str = "claude-3-5-sonnet", api_key: Optional[str] = None, base_url: Optional[str] = None):
         """
         Initialize the client.
-        
+
         Args:
             default_model (str): The model identifier (e.g., 'anthropic/claude-3-5-sonnet', 'ollama/llama3').
             api_key (str): Override API key. If None, looks for env vars (ANTHROPIC_API_KEY, OPENAI_API_KEY, etc.).
@@ -46,8 +46,8 @@ class UniversalModelClient:
         self.api_key = api_key
         self.base_url = base_url
     def generate(
-        self, 
-        messages: List[Dict[str, str]], 
+        self,
+        messages: List[Dict[str, str]],
         model: Optional[str] = None,
         temperature: float = 0.0,
         max_tokens: int = 4096,
@@ -59,10 +59,10 @@ class UniversalModelClient:
         different provider requirements automatically.
         """
         target_model = model or self.default_model
-        
+
         # Helper: Ensure formatting for specific providers if necessary
         # (LiteLLM handles most, but specific architectural tweaks go here)
-        
+
         try:
             response = completion(
                 model=target_model,
@@ -74,10 +74,10 @@ class UniversalModelClient:
                 response_format={"type": "json_object"} if json_mode else None,
                 stream=stream
             )
-            
+
             if stream:
                 return self._handle_stream(response)
-            
+
             return response.choices[0].message.content
         except Exception as e:
             # In a production orchestrator, you would hook into your Logging/ELF memory here
@@ -138,7 +138,7 @@ This is critical for the open-source community. You can run the orchestrator ent
 # Initialize for Local Ollama
 # Ensure you ran `ollama run llama3` in your terminal first
 local_client = UniversalModelClient(
-    default_model="ollama/llama3", 
+    default_model="ollama/llama3",
     base_url="http://localhost:11434"
 )
 # This call looks identical to the code, but runs 100% locally
@@ -156,7 +156,7 @@ Implement the routing logic from `ruvector`/`ELF`. Use cheap models for easy tas
 ```python
 client = UniversalModelClient()
 # 1. Simple task? Switch to fast/cheap model
-client.switch_profile("fast") 
+client.switch_profile("fast")
 summary = client.generate(messages=[...]) # Uses Llama 3 on Groq (super fast)
 # 2. Complex Architecture? Switch to smart model
 client.switch_profile("smart")
@@ -166,5 +166,5 @@ architecture = client.generate(messages=[...]) # Uses Claude 3.5 Sonnet
 ### 📦 Next Step for You
 
 To make this functional immediately, you need the dependencies:
-`pip install litellm`
+`pdm add litellm`
 

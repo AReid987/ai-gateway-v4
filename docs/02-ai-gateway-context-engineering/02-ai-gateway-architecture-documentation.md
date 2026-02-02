@@ -23,33 +23,33 @@ The Omni-Flow System is designed as a **"Meta-Orchestrator"** that decouples int
 
 ### 1.1 High-Level Diagram
 
-```text
+```mermaid
 graph TD
-    User[Human Architect] -->|CLI/Voice| Conductor[The Conductor (Python/Typer)]
-    
+    User["Human Architect"] -->|"CLI/Voice"| Conductor["The Conductor (Python/Typer)"]
+
     subgraph "Layer 1: The Brain (Cognition)"
-        Conductor -->|Recall| Memory[Episodic Memory (ChromaDB)]
-        Conductor -->|Plan| RalphLoop[Ralph Self-Correction Loop]
+        Conductor -->|"Recall"| Memory["Episodic Memory (ChromaDB)"]
+        Conductor -->|"Plan"| RalphLoop["Ralph Self-Correction Loop"]
     end
-    
+
     subgraph "Layer 2: The Gateway (Network)"
-        RalphLoop -->|Generate| Socket[Universal Socket Adapter]
-        Socket -->|HTTP/REST| Gateway[LiteLLM Gateway (Docker)]
-        Gateway -->|Route| Tier1[Hive-Architect (Claude 3.5/GPT-4o)]
-        Gateway -->|Route| Tier2[Hive-Worker (Gemini Flash/Haiku)]
-        Gateway -->|Route| Tier3[Edge (Ollama/Phi-3)]
+        RalphLoop -->|"Generate"| Socket["Universal Socket Adapter"]
+        Socket -->|HTTP/REST| Gateway["LiteLLM Gateway (Docker)"]
+        Gateway -->|"Route"| Tier1["Hive-Architect (Claude 3.5/GPT-4o)"]
+        Gateway -->|"Route"| Tier2["Hive-Worker (Gemini Flash/Haiku)"]
+        Gateway -->|"Route"| Tier3["Edge (Ollama/Phi-3)"]
     end
     subgraph "Layer 3: The Body (Execution)"
-        Conductor -->|Spawn| Swarm[Swarm Manager]
-        Swarm -->|Isolate| WT[Git Worktree Manager]
-        Swarm -->|Execute| TMUX[TMUX Orchestrator]
-        
-        TMUX -->|Agent A| Pane1[Term: Feat/Login]
-        TMUX -->|Agent B| Pane2[Term: Feat/API]
-        TMUX -->|Agent C| Pane3[Term: Test/E2E]
+        Conductor -->|"Spawn"| Swarm["Swarm Manager"]
+        Swarm -->|"Isolate"| WT["Git Worktree Manager"]
+        Swarm -->|"Execute"| TMUX["TMUX Orchestrator"]
+
+        TMUX -->|"Agent A"| Pane1[Term: Feat/Login]
+        TMUX -->|"Agent B"| Pane2[Term: Feat/API]
+        TMUX -->|"Agent C"| Pane3[Term: Test/E2E]
     end
     subgraph "Observability"
-        Gateway -->|Async Log| Helicone[Helicone/Portkey]
+        Gateway -->|"Async Log"| Helicone["Helicone/Portkey"]
     end
 ```
 

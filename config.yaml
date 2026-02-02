@@ -1,0 +1,77 @@
+model_list:
+- model_name: hive-architect
+  litellm_params:
+    model: gemini/gemini-1.5-pro-latest
+    api_key: os.environ/GEMINI_API_KEY
+    rpm: 2
+    tpm: 32000
+    timeout: 120
+- model_name: hive-architect-kimi
+  litellm_params:
+    model: openai/moonshot-v1-8k
+    api_base: https://api.moonshot.ai/v1
+    api_key: os.environ/KIMI_API_KEY
+- model_name: hive-architect-zai
+  litellm_params:
+    model: openai/glm-4.7
+    api_base: https://api.z.ai/api/paas/v4/chat/completions
+    api_key: os.environ/ZAI_API_KEY
+- model_name: hive-worker
+  litellm_params:
+    model: openrouter/google/gemini-2.0-flash-exp:free
+    api_key: os.environ/OPENROUTER_API_KEY
+- model_name: hive-worker
+  litellm_params:
+    model: openrouter/mistralai/mistral-large-2407
+    api_key: os.environ/OPENROUTER_API_KEY
+- model_name: hive-worker
+  litellm_params:
+    model: openrouter/mistralai/devstral-2512:free
+    api_key: os.environ/OPENROUTER_API_KEY
+- model_name: hive-worker-tier3
+  litellm_params:
+    model: huggingface/meta-llama/Meta-Llama-3-8B-Instruct
+    api_key: os.environ/HUGGINGFACE_API_KEY
+- model_name: hive-worker-tier3
+  litellm_params:
+    model: github/gpt-4o
+    api_key: os.environ/GITHUB_TOK_API_KEY
+- model_name: hive-worker-tier3
+  litellm_params:
+    model: cloudflare/@cf/meta/llama-3-8b-instruct
+    api_base: https://api.cloudflare.com/client/v4/accounts/{os.environ/CLOUDFLARE_ACCOUNT_ID}/ai/run
+    api_key: os.environ/CLOUDFLARE_API_KEY
+- model_name: hive-worker-tier3
+  litellm_params:
+    model: groq/llama3-70b-8192
+    api_key: os.environ/GROQ_API_KEY
+    rpm: 30
+    tpm: 40000
+- model_name: hive-worker-tier3
+  litellm_params:
+    model: gemini/gemini-1.5-flash-latest
+    api_key: os.environ/GEMINI_API_KEY
+    rpm: 15
+    tpm: 250000
+- model_name: hive-slm
+  litellm_params:
+    model: openai/exo-cluster
+    api_base: http://host.docker.internal:52415/v1
+    api_key: sk-exo-local
+    tpm: 100000
+router_settings:
+  routing_strategy: usage-based-routing-v2
+  redis_host: redis
+  redis_port: 6379
+  enable_pre_call_checks: true
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  alerting:
+  - slack
+litellm_settings:
+  cache: true
+  cache_type: redis
+  redis_host: redis
+  redis_port: 6379
+  callbacks:
+  - helicone
