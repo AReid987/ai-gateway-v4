@@ -1,9 +1,9 @@
 {
-    "name": "tui-console",
+    "name": "@ai-gateway-v4/tui-console",
     "version": "0.1.0",
     "private": true,
     "scripts": {
-        "dev": "pdm run dev",
+        "dev": "pdm install && pdm run python -m textual run --dev src/app.py",
         "start": "pdm run start"
     }
 }

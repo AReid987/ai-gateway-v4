@@ -1,0 +1,3 @@
+[tool.pdm]
+python.use_venv = true
+use_uv = false

@@ -1,0 +1,7 @@
+[
+  {
+    "route": "GET /v1/models",
+    "parameters": "()",
+    "status": 200
+  }
+]

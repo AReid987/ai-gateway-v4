@@ -1,6 +1,6 @@
 {
     "$schema": "https://turbo.build/schema.json",
-    "pipeline": {
+    "tasks": {
         "build": {
             "dependsOn": [
                 "^build"
@@ -13,8 +13,28 @@
         },
         "lint": {},
         "dev": {
+            "dependsOn": [
+                "@ai-gateway-v4/brain#build"
+            ],
             "cache": false,
             "persistent": true
+        },
+        "dev:appmap": {
+            "cache": false,
+            "persistent": true
+        },
+        "@ai-gateway-v4/brain#build": {
+            "outputs": [
+                "dist/**"
+            ]
+        },
+        "@ai-gateway-v4/brain#test": {
+            "dependsOn": [
+                "^build"
+            ],
+            "outputs": [
+                "dist/**"
+            ]
         }
     }
 }

@@ -10,12 +10,16 @@ dependencies = [
     "requests>=2.31.0",
     "redis>=5.0.1"
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 readme = "README.md"
 license = {text = "MIT"}
 
 [tool.pdm]
 distribution = true
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
 
 [tool.pdm.scripts]
 dev = "textual run --dev src/app.py"

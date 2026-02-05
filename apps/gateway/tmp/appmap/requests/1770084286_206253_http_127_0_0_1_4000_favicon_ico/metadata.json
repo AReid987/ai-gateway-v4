@@ -1,0 +1,28 @@
+{
+  "language": {
+    "name": "python",
+    "engine": "CPython",
+    "version": "3.12.11"
+  },
+  "client": {
+    "name": "appmap",
+    "url": "https://github.com/applandinc/appmap-python"
+  },
+  "git": {
+    "repository": "https://github.com/AReid987/ai-gateway-v4.git",
+    "branch": "main",
+    "commit": "d089e2188fe7a89f2e2a86d908b6bdb4d6ad256d"
+  },
+  "frameworks": [
+    {
+      "name": "FastAPI",
+      "version": "0.128.0"
+    }
+  ],
+  "name": "GET /favicon.ico (404) - 20:04:46.206",
+  "timestamp": 1770084286.206253,
+  "recorder": {
+    "name": "record_requests",
+    "type": "requests"
+  }
+}

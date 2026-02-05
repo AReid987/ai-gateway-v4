@@ -1,9 +1,10 @@
 {
-    "name": "gateway",
+    "name": "@ai-gateway-v4/gateway",
     "version": "0.1.0",
     "private": true,
     "scripts": {
-        "dev": "pdm run start",
+        "dev": "pdm install && pdm run start",
+        "dev:appmap": "pdm run appmap-python pdm run start",
         "build": "echo 'No build step for python yet'",
         "test": "pdm run test",
         "lint": "pdm run black ."

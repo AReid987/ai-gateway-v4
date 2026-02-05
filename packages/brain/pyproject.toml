@@ -2,17 +2,21 @@
 name = "brain"
 version = "0.1.0"
 description = "Episodic Memory & Context Management"
+requires-python = ">=3.12"
 authors = [
-    {name = "Antonio Reid", email = "antonio@example.com"},
+    {name = "Antonio Reid", email = "read.musik@gmail.com"},
 ]
 dependencies = [
-    "chromadb>=0.4.22",
+    "chromadb>=1.4.",
     "openai>=1.0.0", # For embedding generation if needed
     "pydantic>=2.0.0"
 ]
-requires-python = ">=3.11"
 readme = "README.md"
 license = {text = "MIT"}
 
 [tool.pdm]
 distribution = true
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"

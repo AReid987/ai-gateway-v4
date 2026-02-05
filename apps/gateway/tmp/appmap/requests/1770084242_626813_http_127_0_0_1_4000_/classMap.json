@@ -1,0 +1,30 @@
+[
+  {
+    "name": "src",
+    "type": "package",
+    "children": [
+      {
+        "name": "main",
+        "type": "class",
+        "children": [
+          {
+            "name": "health_check",
+            "type": "function",
+            "static": true,
+            "location": "src/main.py:15"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "http",
+    "name": "HTTP server requests",
+    "children": [
+      {
+        "type": "route",
+        "name": "GET /"
+      }
+    ]
+  }
+]
