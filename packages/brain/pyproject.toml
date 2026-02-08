@@ -7,7 +7,7 @@ authors = [
     {name = "Antonio Reid", email = "read.musik@gmail.com"},
 ]
 dependencies = [
-    "chromadb>=1.4.",
+    "chromadb>=1.4.0",
     "openai>=1.0.0", # For embedding generation if needed
     "pydantic>=2.0.0"
 ]

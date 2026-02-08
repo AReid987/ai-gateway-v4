@@ -2,12 +2,12 @@
 name = "gateway"
 version = "0.1.0"
 description = "AI Gateway V4 - FastAPI + LiteLLM"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.14"
 authors = [
     {name = "Antonio Reid", email = "antonio@example.com"},
 ]
 dependencies = [
-    "fastapi>=0.128.0",
+    "fastapi[standard]>=0.128.0",
     "uvicorn>=0.40.0",
     "sqlmodel>=0.0.32",
     "litellm>=1.81.6",
@@ -20,11 +20,15 @@ dependencies = [
     "exo>=0.1.2",
     "onnxruntime>=1.23.2",
     "appmap>=2.1.8",
-    "-e file://${PROJECT_ROOT}/../../packages/brain#egg=brain"
 ]
 build-backend = "pdm.backend"
 readme = "README.md"
 license = {text = "MIT"}
+
+[tool.pdm.dev-dependencies]
+dev = [
+    "-e ../../packages/brain"
+]
 
 [build-system]
 requires = ["pdm-backend"]

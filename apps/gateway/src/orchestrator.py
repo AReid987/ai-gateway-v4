@@ -1,8 +1,8 @@
 from typing import List, Dict, Any
 import asyncio
 from litellm import completion
-from .messaging import AsyncMessenger
-from .quota import ZaiQuotaManager, KimiQuotaManager
+from messaging import AsyncMessenger
+from quota import ZaiQuotaManager, KimiQuotaManager
 from brain.episodic import EpisodicMemory
 import json
 import random

@@ -1,7 +1,7 @@
 model_list:
 - model_name: hive-architect
   litellm_params:
-    model: gemini/gemini-1.5-pro-latest
+    model: gemini/gemini-3.0-pro
     api_key: os.environ/GEMINI_API_KEY
     rpm: 2
     tpm: 32000
