@@ -156,6 +156,9 @@ async def chat_completions(request: ChatRequest):
     """
     OpenAI-compatible chat completions with intelligent routing.
     """
+    global request_count
+    request_count += 1
+    
     try:
         messages = [{"role": m.role, "content": m.content} for m in request.messages]
         
@@ -346,6 +349,64 @@ async def analyze_routing(request: ChatRequest):
             }
         }
 
+# -----------------------------------------------------------------------------
+# Metrics tracking
+# -----------------------------------------------------------------------------
+request_count = 0
+total_tokens_in = 0
+total_tokens_out = 0
+total_cost = 0.0
+
+# -----------------------------------------------------------------------------
+# Admin Endpoints for TUI
+# -----------------------------------------------------------------------------
+
+@app.get("/metrics")
+async def get_metrics():
+    """Get usage metrics for TUI dashboard."""
+    global request_count, total_tokens_in, total_tokens_out, total_cost
+    return {
+        "requests": request_count,
+        "tokens_in": total_tokens_in,
+        "tokens_out": total_tokens_out,
+        "cost": round(total_cost, 4),
+    }
+
+@app.get("/admin/config")
+async def get_admin_config():
+    """Get gateway configuration for TUI editor."""
+    return {
+        "tiers": {
+            "hive-architect": ["zai-glm-4.7", "kimi-coding", "gemini-pro", "cerebras-llama-3.3-70b"],
+            "hive-worker": ["hive-worker", "groq-llama-3.3-70b", "mistral-large", "gemini-flash"],
+            "hive-swarm": ["hive-swarm", "groq-llama-3.1-8b", "gemini-flash", "openrouter-free"],
+        },
+        "routing_strategy": "usage-based-routing-v2",
+        "num_retries": 2,
+        "timeout": 60,
+    }
+
+@app.post("/admin/config")
+async def set_admin_config(config: dict):
+    """Update gateway configuration from TUI."""
+    # For now just log the config - in production this would update the router
+    print(f"[Admin] Config update received: {config}")
+    return {"ok": True, "message": "Config received (not persisted in dev mode)"}
+
+@app.get("/metrics")
+async def get_metrics():
+    """Get usage metrics for TUI dashboard."""
+    # Placeholder metrics - in production this would track actual usage
+    return {
+        "requests": 0,
+        "tokens": 0,
+        "cost": 0.0,
+        "latency": 0,
+    }
+
+# -----------------------------------------------------------------------------
+# Entry
+# -----------------------------------------------------------------------------
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=4000)

@@ -54,10 +54,10 @@ def generate_config():
             {
                 "model_name": "hive-architect",
                 "litellm_params": {
-                    "model": "gemini/gemini-1.5-pro-latest",
+                    "model": "gemini/gemini-2.5-flash",
                     "api_key": "os.environ/GEMINI_API_KEY",
                     "timeout": 120,
-                    "rpm": 2,
+                    "rpm": 5,
                 }
             },
             {
@@ -87,10 +87,10 @@ def generate_config():
             {
                 "model_name": "hive-worker",
                 "litellm_params": {
-                    "model": "gemini/gemini-1.5-flash-latest",
+                    "model": "gemini/gemini-2.5-flash-lite",
                     "api_key": "os.environ/GEMINI_API_KEY",
                     "timeout": 60,
-                    "rpm": 15,
+                    "rpm": 10,
                 }
             },
             {
@@ -137,7 +137,7 @@ def generate_config():
             {
                 "model_name": "hive-swarm",
                 "litellm_params": {
-                    "model": "gemini/gemini-1.5-flash-8b",
+                    "model": "gemini/gemini-2.5-flash-lite",
                     "api_key": "os.environ/GEMINI_API_KEY",
                     "timeout": 30,
                     "rpm": 30,
@@ -146,7 +146,7 @@ def generate_config():
             {
                 "model_name": "hive-swarm",
                 "litellm_params": {
-                    "model": "openrouter/google/gemini-flash-1.5-8b:free",
+                    "model": f"openrouter/{best_free}",
                     "api_key": "os.environ/OPENROUTER_API_KEY",
                     "timeout": 30,
                     "rpm": 20,
@@ -172,7 +172,7 @@ def generate_config():
             {
                 "model_name": "gemini-pro",
                 "litellm_params": {
-                    "model": "gemini/gemini-1.5-pro-latest",
+                    "model": "gemini/gemini-1.5-pro",
                     "api_key": "os.environ/GEMINI_API_KEY",
                     "rpm": 2,
                 }
@@ -180,7 +180,7 @@ def generate_config():
             {
                 "model_name": "gemini-flash",
                 "litellm_params": {
-                    "model": "gemini/gemini-1.5-flash-latest",
+                    "model": "gemini/gemini-2.5-flash-lite",
                     "api_key": "os.environ/GEMINI_API_KEY",
                     "rpm": 15,
                 }
@@ -302,9 +302,9 @@ def generate_config():
     
     print(f"✓ Generated {output_path}")
     print("\n📊 Model Tiers (Load Balanced):")
-    print("  🧠 hive-architect: Z.ai GLM-4.7 → Gemini Pro → Kimi → Cerebras")
-    print("  ⚡ hive-worker: Gemini Flash → Groq 70B → Mistral → OpenRouter")
-    print("  🚀 hive-swarm: Groq 8B → Gemini Flash 8B → OpenRouter Free")
+    print("  🧠 hive-architect: Z.ai GLM-4.7 → Gemini 2.5 Flash → Kimi → Cerebras")
+    print("  ⚡ hive-worker: Gemini 2.5 Flash Lite → Groq 70B → Mistral → OpenRouter")
+    print("  🚀 hive-swarm: Groq 8B → Gemini 2.5 Flash Lite → OpenRouter Free")
     print("  💻 hive-slm: Exo Cluster (local)")
     print("\n🎯 Usage:")
     print("  - Send request with model='auto' for intelligent routing")
